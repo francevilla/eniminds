@@ -1,11 +1,11 @@
 # Clone + rebrand di www.eniminds.com
 
-Questo repository contiene due deliverable statici:
+Questo repository contiene due deliverable:
 
-- **`clone/`** — fotografia fedele del sito attuale (home + 6 pagine interne) ricostruita dai contenuti pubblici di eniminds.com.
-- **`rebrand/`** — nuova versione rebranded (**Numina**) costruita applicando i rilievi dell'assessment e le skill in `.agents/skills`.
+- **`public/clone/`** — fotografia fedele del sito attuale (home + 6 pagine interne) ricostruita dai contenuti pubblici di eniminds.com, servita staticamente da Vite.
+- **App React (Numina)** in `src/` — nuova versione rebranded costruita applicando i rilievi dell'assessment e le skill in `.agents/skills`, con **Node.js + React 19 + Vite 8** e animazioni di scroll Motion. Nessun WordPress.
 
-Apri **`index.html`** per il launcher. Il server locale (`python3 -m http.server 8080`) mostra entrambe le versioni.
+Avvio: `npm install && npm run dev` (porta 8080). Build: `npm run build`.
 
 ## Fonti usate
 
@@ -30,7 +30,8 @@ Apri **`index.html`** per il launcher. Il server locale (`python3 -m http.server
 | 5 | Nessuna prova sociale (ALTO) | `cmo-copywriting`, `cmo-brand-profile` | Sostituti onesti senza inventare clienti: credenziali founder, accreditamento MIMIT, status benefit, indipendenza, metodo documentale |
 | 6 | Contenuti minimi, SEO debole (MEDIO) | `cmo-seo-audit`, `cmo-site-architecture`, `cmo-ai-visibility-audit` | Titoli/meta unici, H1 singolo, copy esteso per intento, architettura a hub servizi, internal linking, sitemap, robots |
 | 7 | Nessun segnale per le AI (ALTO) | `cmo-ai-visibility`, `cmo-schema-markup`, `cmo-aeo-content` | JSON-LD `ProfessionalService` + `FAQPage`, `llms.txt`, risposte dirette in FAQ, Open Graph |
-| 8 | Vincoli piattaforma builder (MEDIO) | `cmo-landing-page-builder`, `cmo-technical-seo` | HTML statico leggero, CSS custom properties, zero dipendenze, pronto per hosting/CDN |
+| 9 | Servizi di filiera energetica non valorizzati | `cmo-offer-design`, `cmo-site-architecture`, `cmo-copywriting` | Nuova sezione "Mercato energetico" in Home e Servizi: produttori, reseller, portfolio management, dispacciamento, trading, con CTA dedicate |
+| 8 | Vincoli piattaforma builder (MEDIO) | `cmo-landing-page-builder`, `cmo-technical-seo` | React + Vite, zero WordPress/PHP, CSS custom properties, componenti riusabili e animazioni di scroll senza page builder |
 
 ## Direzione di marca (skill: positioning, brand-naming)
 
@@ -41,9 +42,18 @@ Apri **`index.html`** per il launcher. Il server locale (`python3 -m http.server
 - **Identità:** verde profondo `#0c2b23` / `#175c48`, lime `#d8f26a`, serif display + sans di sistema. Contrasti verificati WCAG AA (vedi sotto).
 - **Da verificare prima dell'uso reale:** disponibilità dominio/handle, ricerca marchio EUIPO/UIBM, native check linguistico (skill `cmo-brand-naming`).
 
+## Migrazione a React + Vite (richiesta esplicita)
+
+- Stack: Node.js, React 19, React Router 7, Vite 8, Motion (`motion/react`).
+- Contenuti centralizzati in `src/content.js`; stili in `src/styles/numina.css`; pagine in `src/pages/`.
+- Animazioni: `Reveal`, `Stagger`, `Parallax`, scroll progress e transizioni di pagina; tutte rispettano `prefers-reduced-motion`.
+- Clone statico preservato in `public/clone/` come riferimento "prima".
+- Sezione "Mercato energetico" aggiunta su richiesta (servizi equivalenti a newatt.it/servizi, contenuti riformulati in voce Numina): piccoli produttori, reseller, portfolio management, dispacciamento, trading.
+- Verifica: `npm run build` (437 moduli) e rendering SSR di tutte le pagine senza errori.
+
 ## Qualità verificata
 
-- Link interni: 0 rotti su 13 pagine (script di crawl su server locale).
+- Link interni e route: risposte 200 su server Vite; build di produzione riuscita.
 - HTML: un solo `h1` per pagina, `alt` su tutte le immagini, label collegate, anchor valide.
 - JS: `node --check` ok; form con validazione, stato di successo, preselezione tema da CTA e `prefers-reduced-motion` rispettato.
 - CSS: graffe bilanciate, nessuna classe HTML senza regola; layout responsive con breakpoint 1020/720 px e menu mobile.
