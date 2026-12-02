@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eniminds — Clone e rebrand</title>
+<style>
+  :root{--ink:#0f1c2e;--green:#175c48;--lime:#d8f26a;--bg:#f4f2ec;--line:#dddcd2}
+  *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  .wrap{max-width:1040px;margin:0 auto;padding:56px 24px 80px}
+  h1{font-size:clamp(30px,4.5vw,46px);margin:0 0 12px;letter-spacing:-.02em}
+  p.lead{font-size:19px;color:#42505c;max-width:720px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px;display:flex;flex-direction:column}
+  .card h2{margin:0 0 8px;font-size:24px}
+  .card p{color:#42505c;font-size:15.5px;flex:1}
+  .card a{display:inline-block;margin-top:18px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px;font-size:15px;text-align:center}
+  .card.rebrand{background:var(--green);color:#fff;border-color:var(--green)}
+  .card.rebrand p{color:#cfe0d6}
+  .card.rebrand a{background:var(--lime);color:#0c2b23}
+  ul{padding-left:20px;color:#42505c;font-size:15px}
+  .meta{margin-top:34px;font-size:13.5px;color:#6a7580;border-top:1px solid var(--line);padding-top:20px}
+  code{background:#eceae1;padding:2px 6px;border-radius:5px;font-size:13px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Eniminds: clone + versione rebranded</h1>
+  <p class="lead">Clone statico di www.eniminds.com e nuova versione rebranded (Numina), costruiti applicando i rilievi dell'assessment presente nel repo (Report e Pitch) e le skill in <code>.agents/skills</code>.</p>
+  <div class="grid">
+    <div class="card">
+      <h2>1 · Clone statico</h2>
+      <p>Fotografia fedele del sito attuale: home e 6 pagine interne con gli stessi testi, la stessa struttura e lo stesso percorso (unico CTA "Richiedi informazioni" + form). Mantiene volutamente anche i limiti rilevati dall'analisi.</p>
+      <ul>
+        <li>Home, Chi siamo, Vision e mission, Priorità</li>
+        <li>Consulenze, Per imprese/PA, Per condomìni</li>
+        <li>Asset originali richiamati da eniminds.com con fallback locali</li>
+      </ul>
+      <a href="clone/index.html">Apri il clone</a>
+    </div>
+    <div class="card rebrand">
+      <h2>2 · Numina (rebrand)</h2>
+      <p>Nuova identità e nuovo sito costruiti per correggere gli 8 sintomi dell'assessment: prenotazione assessment, form qualificato, pacchetti di ingresso, risorse/lead magnet, prove e credenziali, contenuti SEO e markup per le AI.</p>
+      <ul style="color:#cfe0d6">
+        <li>Home, Servizi, Metodo, Chi siamo, Risorse, Contatti</li>
+        <li>CTA unico "Prenota un assessment", form qualificante</li>
+        <li>JSON-LD, Open Graph, sitemap, robots, llms.txt</li>
+      </ul>
+      <a href="rebrand/index.html">Apri il rebrand</a>
+    </div>
+  </div>
+  <p class="meta">Documentazione: <a href="ANALISI.md">ANALISI.md</a> (mappatura sintomo → skill → correzione) · I moduli sono dimostrativi e non inviano dati. Il nome "Numina" è una proposta creativa da verificare (dominio, marchio, native check) prima dell'uso reale.</p>
+</div>
+</body>
+</html>
