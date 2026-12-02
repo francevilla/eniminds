@@ -127,6 +127,7 @@ function Footer() {
               <li><Link to="/metodo">Metodo</Link></li>
               <li><Link to="/chi-siamo">Chi siamo</Link></li>
               <li><Link to="/risorse">Risorse e guide</Link></li>
+              <li><Link to="/blog">Blog</Link></li>
               <li><Link to="/contatti">Contatti</Link></li>
               <li><a href="/clone/index.html">Clone del sito originale</a></li>
             </ul>

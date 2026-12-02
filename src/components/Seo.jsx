@@ -74,6 +74,10 @@ export const SEO_BY_PATH = {
     title: 'Risorse e guide | Numina — energia, ESG, incentivi',
     description: 'Checklist e guide operative: Transizione 5.0, bollette, comunità energetiche, piano ESG minimo, diagnosi energetica e condomini sostenibili.',
   },
+  '/blog': {
+    title: 'Blog | Numina — energia, ESG e innovazione',
+    description: 'Approfondimenti operativi su Transizione 5.0, comunità energetiche, bollette, ESG e mercato energetico firmati da chi lavora sui progetti.',
+  },
   '/contatti': {
     title: 'Contatti e prenotazione | Numina',
     description: "Prenota un assessment iniziale gratuito di 45 minuti con un consulente Numina. Energia, CER, ESG, Transizione 5.0 e mercato energetico. Risposta entro un giorno lavorativo.",

@@ -48,6 +48,7 @@ Avvio: `npm install && npm run dev` (porta 8080). Build: `npm run build`.
 - Contenuti centralizzati in `src/content.js`; stili in `src/styles/numina.css`; pagine in `src/pages/`.
 - Animazioni: `Reveal`, `Stagger`, `Parallax`, scroll progress e transizioni di pagina; tutte rispettano `prefers-reduced-motion`.
 - Clone statico preservato in `public/clone/` come riferimento "prima".
+- Sezione **Blog** aggiunta su richiesta: pronta ma senza articoli, stato vuoto curato (nessun contenuto inventato), articoli in Markdown con frontmatter, bozze escluse in produzione, code-splitting.
 - Sezione "Mercato energetico" aggiunta su richiesta (servizi equivalenti a newatt.it/servizi, contenuti riformulati in voce Numina): piccoli produttori, reseller, portfolio management, dispacciamento, trading.
 - Verifica: `npm run build` (437 moduli) e rendering SSR di tutte le pagine senza errori.
 

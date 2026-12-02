@@ -28,7 +28,9 @@ src/
     LeadForm.jsx         # form qualificato (demo, nessun invio)
     motion.jsx           # Reveal, Stagger, Parallax, CountUp (scroll animations)
     ui.jsx               # Logo, CheckIcon, CtaBanner, PageHero, Checklist
-  pages/                 # Home, Servizi, Metodo, ChiSiamo, Risorse, Contatti
+  pages/                 # Home, Servizi, Metodo, ChiSiamo, Risorse, Contatti, Blog, BlogPost
+  posts/                 # articoli in Markdown (frontmatter + corpo): un file = un articolo
+  blog.js                # loader dei post (glob import, bozze escluse in produzione)
   components/MarketSection.jsx  # servizi di filiera (produttori, reseller, portfolio, dispacciamento, trading)
 public/
   clone/                 # clone statico del sito originale (HTML/CSS/JS, immutato)
@@ -48,6 +50,14 @@ Le animazioni di scroll vivono in `src/components/motion.jsx` (Motion for React)
 Tutte rispettano `prefers-reduced-motion` e il contenuto resta visibile senza JavaScript.
 Per nuove animazioni: importa da `motion/react` e usa `useScroll`, `useTransform`,
 `useSpring`, `whileInView`.
+
+## Blog
+
+Il blog è pronto ma senza articoli: mostra uno stato vuoto curato con CTA verso Risorse e
+contatti. Per pubblicare, aggiungi un file `.md` in `src/posts/` (vedi `src/posts/README.md`):
+frontmatter con `title`, `description`, `date`, `author`, `tags`, `draft`. Le bozze
+(`draft: true`) si vedono solo in `npm run dev`. Rendering Markdown con `react-markdown` +
+`remark-gfm`.
 
 ## Clone del sito originale
 

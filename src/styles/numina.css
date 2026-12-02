@@ -192,3 +192,28 @@ nav a[aria-current="page"],nav a.active{color:var(--green-deep);background:var(-
   .hero-actions .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.btn:hover{transform:none}}nav a.active{color:var(--green-deep);background:var(--lime-soft)}
+
+/* Blog */
+.post-meta{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.post-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.post-tags span{font-size:12px;color:var(--green);background:var(--lime-soft);border-radius:999px;padding:4px 10px;font-weight:600}
+.empty-state{max-width:720px;margin:0 auto;text-align:center;background:var(--card);border:1px dashed #b9c4b4;border-radius:18px;padding:52px 38px}
+.empty-state .lead{margin-left:auto;margin-right:auto}
+.inline-form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.inline-form input{flex:1 1 240px;max-width:340px;padding:13px 14px;border:1px solid #c8cec3;border-radius:999px;font:16px var(--font-body)}
+.inline-form .nl-status{flex-basis:100%;margin:4px 0 0;color:var(--green);font-size:14px}
+.prose-blog{max-width:760px}
+.prose-blog h2{font-size:30px;margin:44px 0 14px}
+.prose-blog h3{font-size:23px;margin:32px 0 10px}
+.prose-blog p,.prose-blog li{font-size:18px;line-height:1.75;color:var(--ink-2)}
+.prose-blog a{color:var(--green);text-decoration:underline}
+.prose-blog img{border-radius:14px;margin:26px 0}
+.prose-blog blockquote{margin:28px 0;padding:6px 0 6px 22px;border-left:4px solid var(--green);font-family:var(--font-display);font-size:23px;color:var(--ink);font-style:italic}
+.prose-blog code{background:var(--panel);padding:2px 7px;border-radius:6px;font-size:15px}
+.prose-blog pre{background:var(--green-deep);color:#e6efe9;padding:22px;border-radius:12px;overflow:auto}
+.prose-blog pre code{background:none;padding:0}
+.prose-blog table{width:100%;border-collapse:collapse;margin:24px 0;font-size:16px}
+.prose-blog th,.prose-blog td{border:1px solid var(--line);padding:10px 13px;text-align:left}
+.prose-blog th{background:var(--panel)}
+.prose-blog hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+@media(max-width:720px){.empty-state{padding:38px 22px}.prose-blog p,.prose-blog li{font-size:17px}}

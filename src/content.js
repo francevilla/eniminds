@@ -16,6 +16,7 @@ export const NAV = [
   { to: '/metodo', label: 'Metodo' },
   { to: '/chi-siamo', label: 'Chi siamo' },
   { to: '/risorse', label: 'Risorse' },
+  { to: '/blog', label: 'Blog' },
   { to: '/contatti', label: 'Contatti' },
 ];
 
