@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eniminds — Pitch per il CEO</title>
+<style>
+  @page{ size: A4 landscape; margin: 0; }
+  :root{
+    --ink:#0f1c2e; --ink-2:#1d3557; --accent:#0b7285; --accent-2:#f08c00;
+    --danger:#c0392b; --danger-dark:#8e2718; --ok:#2e8b57;
+    --muted:#6b7280; --line:#e5e7eb; --bg:#eef1f5; --card:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:"Segoe UI",Roboto,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);}
+  .slide{position:relative;width:297mm;height:210mm;background:var(--card);padding:20mm 22mm 18mm;
+    display:flex;flex-direction:column;justify-content:center;page-break-after:always;overflow:hidden;}
+  .slide:last-child{page-break-after:auto;}
+  .kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:14px;}
+  .kicker.red{color:var(--danger);} .kicker.light{color:#f3c98a;}
+  h1{font-size:52px;line-height:1.08;letter-spacing:-1px;font-weight:700;}
+  h2{font-size:36px;line-height:1.12;letter-spacing:-.6px;font-weight:700;margin-bottom:18px;}
+  h3{font-size:20px;color:var(--ink-2);margin-bottom:8px;}
+  p{font-size:17px;line-height:1.55;}
+  .lead{font-size:21px;color:#2b2f36;line-height:1.5;}
+  .brandbar{position:absolute;left:22mm;bottom:12mm;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+  .pageno{position:absolute;right:22mm;bottom:12mm;font-size:12px;color:var(--muted);}
+  .cover{background:linear-gradient(135deg,#0f1c2e 0%,#1d3557 50%,#7a2418 100%);color:#fff;}
+  .cover h1 span{color:#ffd28f;}
+  .cover .sub{font-size:20px;color:#e7d9d2;max-width:150mm;margin-top:20px;}
+  .cover .conf{margin-top:34px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#f3c98a;}
+  .cover .brandbar,.cover .pageno{color:#e7d9d2;}
+  .exec-box{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--danger);
+    border-radius:12px;padding:10mm 12mm;box-shadow:0 2px 6px rgba(15,28,46,.06);}
+  .exec-box .big{font-size:25px;font-weight:600;line-height:1.45;}
+  .grid{display:grid;gap:6mm;margin-top:8mm;}
+  .g6{grid-template-columns:repeat(6,1fr);} .g3{grid-template-columns:repeat(3,1fr);} .g2{grid-template-columns:repeat(2,1fr);}
+  .score{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8mm 4mm;text-align:center;}
+  .score .val{font-size:40px;font-weight:700;letter-spacing:-1px;}
+  .val.bad{color:var(--danger);} .val.mid{color:var(--accent-2);} .val.good{color:var(--ok);}
+  .score .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-top:4px;line-height:1.3;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7mm 8mm;}
+  .card.alert{border-left:6px solid var(--danger);background:#fefaf9;}
+  .card.cta{border-left:6px solid var(--accent);background:#f5fbfc;}
+  .card h3{margin-top:0;}
+  ul.clean{list-style:none;}
+  ul.clean li{font-size:17px;padding:5px 0 5px 26px;position:relative;line-height:1.45;}
+  ul.clean li:before{content:"▸";position:absolute;left:4px;color:var(--accent);font-weight:700;}
+  ul.clean li.red:before{content:"✕";color:var(--danger);}
+  ol.steps{font-size:18px;line-height:1.6;padding-left:24px;}
+  ol.steps li{margin:8px 0;}
+  .flow{display:flex;align-items:stretch;gap:3mm;margin-top:8mm;}
+  .step{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6mm;font-size:14px;}
+  .step .n{font-size:11px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+  .step .t{font-weight:600;margin:5px 0;color:var(--ink-2);font-size:16px;}
+  .step .d{color:var(--muted);font-size:13px;line-height:1.4;}
+  .step.broken{border-color:#f0b8b0;background:#fdf7f6;}
+  .arrow{align-self:center;color:#b7bec7;font-size:24px;font-weight:700;}
+  table{width:100%;border-collapse:collapse;margin-top:6mm;font-size:17px;}
+  thead th{background:var(--danger-dark);color:#fff;text-align:left;padding:12px 16px;font-weight:600;}
+  tbody td{padding:12px 16px;border-bottom:1px solid var(--line);}
+  tbody tr:nth-child(even){background:#fbfcfd;}
+  .leak{background:var(--ink-2);color:#fff;border-radius:12px;padding:8mm 10mm;margin-top:8mm;}
+  .leak .l1{font-size:13px;color:#f3c98a;text-transform:uppercase;letter-spacing:.1em;font-weight:600;}
+  .leak .l2{font-size:38px;font-weight:700;margin:6px 0;}
+  .leak .l3{font-size:16px;color:#cdd9e4;line-height:1.45;}
+  .big-quote{border-left:5px solid var(--accent);padding:4px 0 4px 22px;font-size:26px;font-style:italic;color:var(--ink-2);line-height:1.4;margin:10mm 0;}
+  .note{font-size:13px;color:var(--muted);margin-top:8mm;line-height:1.5;}
+</style>
+</head>
+<body>
+
+<!-- 1 · COVER -->
+<section class="slide cover">
+  <div class="kicker light">Assessment preliminare · Per la Direzione</div>
+  <h1>Eniminds<br><span>Il costo di non fare niente</span></h1>
+  <p class="sub">Le criticità digitali di eniminds.com e il valore della domanda che una startup di consulenza ad alta specializzazione lascia sul tavolo ogni mese.</p>
+  <div class="conf">Riservato · Non un preventivo, ma il motivo per parlarne</div>
+  <div class="brandbar">Eniminds S.r.l. — San Lazzaro di Savena (BO)</div>
+  <div class="pageno">01 / 10</div>
+</section>
+
+<!-- 2 · MESSAGGIO -->
+<section class="slide">
+  <div class="kicker red">Il punto, in una slide</div>
+  <div class="exec-box">
+    <p class="big">Eniminds ha competenze che il mercato cerca — energy, ESG, Transizione 5.0, comunità energetiche — ma un sito che <strong>non intercetta né qualifica la domanda</strong>.<br><br>
+    Non è un problema di immagine: è un problema di <strong>pipeline commerciale</strong>. Ogni mese, opportunità ad alto valore finiscono a competitor più visibili.</p>
+  </div>
+  <p class="note">Questo documento mostra i sintomi e il costo dell'inazione. Non è il piano operativo: è la ragione per cui vale la pena costruirlo insieme.</p>
+  <div class="brandbar">Eniminds — Assessment preliminare</div>
+  <div class="pageno">02 / 10</div>
+</section>
+
+<!-- 3 · SCORECARD -->
+<section class="slide">
+  <div class="kicker red">La fotografia</div>
+  <h2>Sei aree, un dato che pesa più degli altri</h2>
+  <div class="grid g6">
+    <div class="score"><div class="val bad">2<span style="font-size:22px;">/10</span></div><div class="lbl">Generazione &amp; qualifica lead</div></div>
+    <div class="score"><div class="val bad">3<span style="font-size:22px;">/10</span></div><div class="lbl">Conversione &amp; CTA</div></div>
+    <div class="score"><div class="val mid">5<span style="font-size:22px;">/10</span></div><div class="lbl">UX &amp; Interfacce</div></div>
+    <div class="score"><div class="val mid">4<span style="font-size:22px;">/10</span></div><div class="lbl">Tecnologia &amp; Stack</div></div>
+    <div class="score"><div class="val bad">3<span style="font-size:22px;">/10</span></div><div class="lbl">Contenuti &amp; SEO</div></div>
+    <div class="score"><div class="val bad">1<span style="font-size:22px;">/10</span></div><div class="lbl">AI Visibility / GEO</div></div>
+  </div>
+  <p class="lead" style="margin-top:10mm;">Punteggio composito <strong>3,0/10</strong>. Per una società di consulenza, il sito oggi <strong>non produce né qualifica opportunità commerciali</strong>.</p>
+  <div class="brandbar">Eniminds — Assessment preliminare</div>
+  <div class="pageno">03 / 10</div>
+</section>
+
+<!-- 4 · PARADOSSO -->
+<section class="slide">
+  <div class="kicker">Il paradosso</div>
+  <h2>Competenze che il mercato cerca, raccontate come un listino</h2>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Quello che valete</h3>
+      <ul class="clean">
+        <li>Startup innovativa e società benefit</li>
+        <li>Founder accreditato al MIMIT</li>
+        <li>ESG · Carbon · Transizione 5.0 · CER</li>
+        <li>Esperienza ultradecennale dei fondatori</li>
+      </ul>
+    </div>
+    <div class="card alert">
+      <h3>Quello che il sito comunica</h3>
+      <ul class="clean">
+        <li class="red">Solo "richiedi informazioni" via form generico</li>
+        <li class="red">Modulo con campi segnaposto "New Field"</li>
+        <li class="red">Nessun case study, nessuna prova sociale</li>
+        <li class="red">Contenuti minimi, invisibile alle AI</li>
+      </ul>
+    </div>
+  </div>
+  <div class="big-quote">Nel B2B la vendita inizia prima del contatto: chi compra si informa online e si fa una shortlist. Se in quella fase non convincete, non arrivate alla telefonata.</div>
+  <div class="brandbar">Eniminds — Assessment preliminare</div>
+  <div class="pageno">04 / 10</div>
+</section>
+
+<!-- 5 · SINTOMI -->
+<section class="slide">
+  <div class="kicker red">Sezione tecnica</div>
+  <h2>I sintomi verificati</h2>
+  <table>
+    <thead><tr><th style="width:36px;">#</th><th>Sintomo</th><th style="width:130px;">Area</th><th style="width:110px;">Gravità</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1</strong></td><td>Nessuna prenotazione consulenza online (solo form "richiedi informazioni")</td><td>Conversione</td><td><strong style="color:var(--danger);">CRITICO</strong></td></tr>
+      <tr><td><strong>2</strong></td><td>Form contatti non configurato, con campi segnaposto "New Field"</td><td>UX / Credibilità</td><td><strong style="color:var(--danger);">CRITICO</strong></td></tr>
+      <tr><td><strong>3</strong></td><td>Servizi non pacchettizzati; nessun lead magnet per catturare e qualificare</td><td>Offerta / Lead gen</td><td><strong style="color:var(--accent-2);">ALTO</strong></td></tr>
+      <tr><td><strong>4</strong></td><td>Nessuna prova sociale (clienti, case study, testimonianze)</td><td>Conversione</td><td><strong style="color:var(--accent-2);">ALTO</strong></td></tr>
+      <tr><td><strong>5</strong></td><td>Contenuti minimi, immagini stock; nessun markup per le AI</td><td>SEO / AI</td><td><strong style="color:var(--accent-2);">ALTO</strong></td></tr>
+      <tr><td><strong>6</strong></td><td>Vincoli della piattaforma builder (register.it) su SEO e personalizzazione</td><td>Tecnologia</td><td><strong>MEDIO</strong></td></tr>
+    </tbody>
+  </table>
+  <p class="note">Sono sintomi, non il referto completo: servono a dimensionare il problema, non a consegnare la cura.</p>
+  <div class="brandbar">Eniminds — Assessment preliminare</div>
+  <div class="pageno">05 / 10</div>
+</section>
+
+<!-- 6 · FUNNEL -->
+<section class="slide">
+  <div class="kicker red">Dove si perde l'opportunità</div>
+  <h2>Il percorso si interrompe mentre vi stanno valutando</h2>
+  <div class="flow">
+    <div class="step"><div class="n">Passo 1</div><div class="t">L'impresa vi trova</div><div class="d">Ricerca o passaparola</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">Passo 2</div><div class="t">Legge i servizi</div><div class="d">Elenco competenze</div></div>
+    <div class="arrow">→</div>
+    <div class="step broken"><div class="n">Passo 3</div><div class="t">Vuole valutarvi</div><div class="d">Niente case study né offerta chiara</div></div>
+    <div class="arrow">→</div>
+    <div class="step broken"><div class="n">Passo 4</div><div class="t">Vuole un confronto</div><div class="d">Solo form con campi "New Field"</div></div>
+    <div class="arrow">→</div>
+    <div class="step"><div class="n">Passo 5</div><div class="t">Contatto</div><div class="d">Se non si è raffreddato</div></div>
+  </div>
+  <p class="lead" style="margin-top:10mm;">Non è un problema di traffico. È un problema di <strong>cosa il sito fa con il traffico che arriva</strong>.</p>
+  <div class="brandbar">Eniminds — Assessment preliminare</div>
+  <div class="pageno">06 / 10</div>
+</section>
+
+<!-- 7 · COSTO INAZIONE -->
+<section class="slide">
+  <div class="kicker red">Il costo dell'inazione</div>
+  <h2>Quanto costa rimandare, in euro</h2>
+  <table>
+    <thead><tr><th>Scenario</th><th>Progetti mancati / mese</th><th>Valore medio progetto</th><th>Costo / anno</th><th>Costo su 3 anni</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Prudente</strong></td><td>0,5 (1 ogni 2 mesi)</td><td>€5.000</td><td>€30.000</td><td>€90.000</td></tr>
+      <tr><td><strong>Base</strong></td><td>1</td><td>€8.000</td><td>€96.000</td><td>€288.000</td></tr>
+      <tr><td><strong>Alto</strong></td><td>1,5</td><td>€12.000</td><td>€216.000</td><td>€648.000</td></tr>
+    </tbody>
+  </table>
+  <div class="leak">
+    <div class="l1">Ordine di grandezza</div>
+    <div class="l2">Da ~€30.000 a oltre €200.000 l'anno</div>
+    <div class="l3">Sui soli progetti non intercettati (valore ricavo, non margine). Si aggiungono il tempo commerciale sprecato e il canale AI regalato.</div>
+  </div>
+  <p class="note">Ipotesi illustrative da validare con i vostri dati reali (pipeline, valore progetti, tasso di chiusura) nel primo incontro.</p>
+  <div class="brandbar">Eniminds — Assessment preliminare</div>
+  <div class="pageno">07 / 10</div>
+</section>
+
+<!-- 8 · PERCHÉ ORA -->
+<section class="slide">
+  <div class="kicker red">Perché non conviene aspettare</div>
+  <h2>Il costo dell'intervento è una tantum.<br>Quello dell'inazione si ripete ogni mese.</h2>
+  <div class="grid g3">
+    <div class="card alert">
+      <h3>La nicchia si presidia ora</h3>
+      <p>Ogni mese un competitor con più contenuti consolida la posizione su ESG/energia nella vostra stessa nicchia.</p>
+    </div>
+    <div class="card alert">
+      <h3>Il decisore è cambiato</h3>
+      <p>Nel B2B ci si informa e si sceglie online prima di parlare con un commerciale. Chi non convince lì, resta fuori.</p>
+    </div>
+    <div class="card alert">
+      <h3>La ricerca è cambiata</h3>
+      <p>Sempre più decision maker chiedono a un'AI "chi mi aiuta con la diagnosi energetica". Chi non è leggibile, non viene citato.</p>
+    </div>
+  </div>
+  <div class="big-quote">La domanda non è "possiamo permetterci di intervenire?" ma "quante opportunità siamo disposti a perdere ancora?"</div>
+  <div class="brandbar">Eniminds — Assessment preliminare</div>
+  <div class="pageno">08 / 10</div>
+</section>
+
+<!-- 9 · VISIONE -->
+<section class="slide">
+  <div class="kicker">La direzione</div>
+  <h2>Cosa significa salire di livello</h2>
+  <div class="grid g3">
+    <div class="card">
+      <h3>Da vetrina a macchina di pipeline</h3>
+      <p>Il sito spiega il vostro valore, cattura i contatti e li trasforma in appuntamenti qualificati.</p>
+    </div>
+    <div class="card">
+      <h3>Da contatto generico a consulenza prenotabile</h3>
+      <p>Un punto di partenza chiaro e un modo semplice per prenotare un confronto: il vostro tempo passa dal triaging alla vendita.</p>
+    </div>
+    <div class="card">
+      <h3>Da invisibile a citabile</h3>
+      <p>Contenuti e struttura vi rendono autorevoli per le persone e leggibili dalle macchine, nella nicchia che conta.</p>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:10mm;">Valorizzando ciò che già vi distingue: <strong>credenziali dei fondatori, status benefit, specializzazione sui temi caldi</strong>.</p>
+  <p class="note">Questa è la direzione, non il piano. Il come si costruisce sui vostri dati e obiettivi — ed è il passo successivo.</p>
+  <div class="brandbar">Eniminds — Assessment preliminare</div>
+  <div class="pageno">09 / 10</div>
+</section>
+
+<!-- 10 · NEXT STEP -->
+<section class="slide cover">
+  <div class="kicker light">Il prossimo passo</div>
+  <h2 style="color:#fff;">Un incontro operativo.<br><span style="color:#ffd28f;">45–60 minuti, senza impegno.</span></h2>
+  <ol class="steps" style="color:#f0ecea;max-width:170mm;margin-top:6mm;">
+    <li><strong>Validare il costo dell'inazione</strong> sostituendo le ipotesi con i vostri numeri reali (pipeline, valore progetti, chiusura).</li>
+    <li><strong>Concordare le priorità</strong> in base ai segmenti e ai servizi su cui volete crescere.</li>
+    <li><strong>Definire un primo perimetro di intervento</strong> con tempi, costi e ritorno atteso misurabili.</li>
+  </ol>
+  <p style="color:#e7d9d2;margin-top:10mm;font-size:17px;max-width:170mm;">Per renderlo utile fin da subito bastano: accesso in lettura alle statistiche del sito, una stima delle richieste mensili e il valore medio di un progetto. <strong style="color:#ffd28f;">Al resto penso io.</strong></p>
+  <div class="brandbar" style="color:#e7d9d2;">Eniminds — Parliamone</div>
+  <div class="pageno" style="color:#e7d9d2;">10 / 10</div>
+</section>
+
+</body>
+</html>

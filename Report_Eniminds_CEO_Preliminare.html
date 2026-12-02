@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eniminds — Valutazione preliminare del costo dell'inazione digitale</title>
+<style>
+  :root{
+    --ink:#0f1c2e; --ink-2:#1d3557; --accent:#0b7285; --accent-2:#f08c00;
+    --danger:#c0392b; --danger-dark:#8e2718; --ok:#2e8b57;
+    --muted:#6b7280; --line:#e5e7eb; --bg:#f7f8fa; --card:#ffffff;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Segoe UI",Roboto,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.65;font-size:15px;}
+  .wrap{max-width:960px;margin:0 auto;padding:0 28px 80px;}
+  .cover{background:linear-gradient(135deg,#0f1c2e 0%,#1d3557 50%,#7a2418 100%);
+    color:#fff;padding:64px 28px 56px;margin-bottom:40px;}
+  .cover-inner{max-width:960px;margin:0 auto;}
+  .kicker{text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:#f3c98a;font-weight:600;margin-bottom:18px;}
+  .cover h1{font-size:37px;line-height:1.15;margin:0 0 14px;font-weight:700;letter-spacing:-.5px;}
+  .cover h1 span{color:#ffd28f;}
+  .cover .sub{font-size:17px;color:#e7d9d2;max-width:660px;margin:0 0 28px;}
+  .cover-meta{display:flex;flex-wrap:wrap;gap:10px;}
+  .tag{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+    padding:7px 15px;border-radius:999px;font-size:13px;color:#f3ece8;}
+  .conf{margin-top:26px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#f3c98a;}
+  section{margin:44px 0;}
+  .sec-label{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--accent);font-weight:700;margin-bottom:8px;}
+  .sec-label.red{color:var(--danger);}
+  h2{font-size:26px;margin:0 0 6px;letter-spacing:-.3px;color:var(--ink);border-bottom:2px solid var(--line);padding-bottom:12px;}
+  h3{font-size:19px;margin:28px 0 10px;color:var(--ink-2);}
+  p{margin:10px 0;}
+  .lead{font-size:17px;color:#333;}
+  .exec{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--danger);
+    border-radius:10px;padding:26px 30px;box-shadow:0 1px 3px rgba(15,28,46,.06);}
+  .exec h3{margin-top:0;color:var(--danger);text-transform:uppercase;font-size:13px;letter-spacing:.12em;}
+  .exec .big{font-size:22px;font-weight:600;line-height:1.5;color:var(--ink);margin:0 0 14px;}
+  .narrative{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 30px 22px;}
+  .narrative p{font-size:16px;}
+  .narrative .q{border-left:3px solid var(--accent);padding:6px 0 6px 18px;margin:22px 0;color:var(--ink-2);font-style:italic;font-size:18px;}
+  .score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:22px 0;}
+  .score{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;text-align:center;}
+  .score .val{font-size:34px;font-weight:700;letter-spacing:-1px;}
+  .score .val.bad{color:var(--danger);} .score .val.mid{color:var(--accent-2);} .score .val.good{color:var(--ok);}
+  .score .lbl{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-top:4px;}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;overflow:hidden;margin:16px 0;font-size:14px;}
+  thead th{background:var(--ink-2);color:#fff;text-align:left;padding:12px 14px;font-weight:600;font-size:13px;}
+  tbody td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fbfcfd;}
+  .cost-table thead th{background:var(--danger-dark);}
+  .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.03em;}
+  .b-crit{background:#fdecea;color:var(--danger);border:1px solid #f5c6c0;}
+  .b-high{background:#fff4e0;color:#b5710a;border:1px solid #f3d9a8;}
+  .b-med{background:#e8f2f7;color:var(--accent);border:1px solid #c3e0ea;}
+  .callout{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 26px;margin:22px 0;
+    box-shadow:0 1px 3px rgba(15,28,46,.05);}
+  .callout.alert{border-left:5px solid var(--danger);background:#fefaf9;}
+  .callout.alert h4{color:var(--danger);}
+  .callout.cta{border-left:5px solid var(--accent);background:#f5fbfc;}
+  .callout.cta h4{color:var(--accent);}
+  .callout h4{margin:0 0 8px;font-size:16px;}
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:18px 0;}
+  .step{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:13px;}
+  .step .n{font-size:11px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
+  .step .t{font-weight:600;margin:4px 0;color:var(--ink-2);}
+  .step .d{color:var(--muted);font-size:12.5px;line-height:1.45;}
+  .step.broken{border-color:#f0b8b0;background:#fdf7f6;}
+  .arrow{align-self:center;color:#b7bec7;font-size:20px;font-weight:700;}
+  .leak{background:var(--ink-2);color:#fff;border-radius:10px;padding:22px 26px;margin:18px 0;}
+  .leak .l1{font-size:13px;color:#f3c98a;text-transform:uppercase;letter-spacing:.1em;font-weight:600;}
+  .leak .l2{font-size:22px;font-weight:700;margin:6px 0 4px;}
+  .leak .l3{font-size:14px;color:#cdd9e4;}
+  .foot{margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);}
+  .foot strong{color:var(--ink-2);}
+  .foot ul{padding-left:18px;margin:8px 0;} .foot li{margin:3px 0;}
+  @media print{
+    body{background:#fff;}
+    .cover,.leak{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .score,.callout,table,.leak,.step{break-inside:avoid;}
+  }
+  @media (max-width:640px){.cover h1{font-size:28px;}.wrap{padding:0 16px 60px;}}
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-inner">
+    <div class="kicker">Assessment preliminare · Documento per la Direzione</div>
+    <h1>Eniminds<br><span>Il costo di non fare niente</span></h1>
+    <p class="sub">Una valutazione indipendente delle criticità digitali di eniminds.com e del valore della domanda che una startup di consulenza ad alta specializzazione sta lasciando sul tavolo ogni mese che passa senza intervenire.</p>
+    <div class="cover-meta">
+      <span class="tag">Consulenza Energia &amp; ESG</span>
+      <span class="tag">Startup innovativa e benefit</span>
+      <span class="tag">San Lazzaro di Savena (BO)</span>
+    </div>
+    <div class="conf">Riservato — Valutazione preliminare, non un piano operativo</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- EXECUTIVE SUMMARY -->
+  <section>
+    <div class="sec-label red">Sintesi per il CEO</div>
+    <h2>Il punto, senza giri di parole</h2>
+    <div class="exec">
+      <h3>Messaggio centrale</h3>
+      <p class="big">Eniminds ha competenze che il mercato cerca — energy management, ESG, Transizione 5.0, comunità energetiche — ma un sito che <strong>non intercetta né qualifica la domanda</strong>. Non è un problema di immagine: è un problema di <strong>pipeline commerciale</strong>. Ogni mese in cui un'impresa che vi cerca online non trova un modo chiaro di capire il vostro valore e prenotare un confronto, è un'opportunità ad alto valore che <strong>va a un competitor più visibile</strong>.</p>
+      <p>Questo documento <strong>non è un preventivo né un piano di lavoro</strong>. È una fotografia preliminare dei sintomi e del costo dell'inazione, pensata per rispondere a una sola domanda: <em>conviene continuare a rimandare?</em></p>
+    </div>
+
+    <div class="score-grid">
+      <div class="score"><div class="val bad">2/10</div><div class="lbl">Generazione &amp; qualifica lead</div></div>
+      <div class="score"><div class="val bad">3/10</div><div class="lbl">Conversione &amp; CTA</div></div>
+      <div class="score"><div class="val mid">5/10</div><div class="lbl">UX &amp; Interfacce</div></div>
+      <div class="score"><div class="val mid">4/10</div><div class="lbl">Tecnologia &amp; Stack</div></div>
+      <div class="score"><div class="val bad">3/10</div><div class="lbl">Contenuti &amp; SEO</div></div>
+      <div class="score"><div class="val bad">1/10</div><div class="lbl">AI Visibility / GEO</div></div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);text-align:center;margin-top:-6px;">Punteggio composito <strong>3,0/10</strong>. Per una società di consulenza, il dato decisivo è che il sito non produce né qualifica opportunità commerciali.</p>
+  </section>
+
+  <!-- SEZIONE DISCORSIVA -->
+  <section>
+    <div class="sec-label">Sezione discorsiva</div>
+    <h2>Il paradosso di chi sa vendere valore ma non lo sa raccontare online</h2>
+    <div class="narrative">
+      <p class="lead">Eniminds nasce con credenziali che molte startup si sognano: società benefit, fondatori con esperienza ultradecennale, un founder accreditato presso il Ministero dell'Industria e del Made in Italy, un'offerta che tocca i temi più caldi del momento — ESG, carbon management, crediti d'imposta Industria 4.0 e Transizione 5.0, comunità energetiche. Sono servizi per cui le imprese <strong>pagano bene</strong> e su cui la domanda è in crescita.</p>
+
+      <p>Eppure il sito che dovrebbe trasformare questa credibilità in opportunità commerciali si limita a elencare i servizi e a invitare a "richiedere informazioni" tramite un modulo generico. Manca tutto quello che, nel 2026, un decisore d'impresa si aspetta di trovare <strong>prima</strong> di alzare il telefono: capire se fate al caso suo, vedere che avete già risolto problemi come il suo, e poter prenotare un confronto in autonomia.</p>
+
+      <div class="q">Nel B2B la vendita inizia molto prima del primo contatto: chi compra si informa online, si costruisce una shortlist e solo dopo parla con un commerciale. Se in quella fase non ci siete — o non convincete — non arrivate nemmeno alla telefonata.</div>
+
+      <p>C'è un dettaglio che, più di ogni altro, rischia di costarvi caro proprio con il pubblico che contate di conquistare. Il modulo di contatto mostra ancora campi segnaposto ("New Field"). Per un'azienda che vende <strong>innovazione e digitalizzazione</strong>, un modulo non configurato comunica l'opposto del messaggio che volete dare. È il classico dettaglio che un imprenditore attento nota e che pesa sulla fiducia.</p>
+
+      <p>A questo si aggiunge un cambiamento di comportamento che premia chi si muove per primo. Sempre più decision maker, prima di scegliere un consulente, chiedono a un assistente AI "chi mi può aiutare con la diagnosi energetica" o "come accedo ai crediti Transizione 5.0". Questi strumenti rispondono citando le fonti che riescono a leggere e a interpretare. Un sito con contenuti minimi e nessun markup strutturato, semplicemente, <strong>non viene citato</strong>. E per una startup che deve costruirsi un nome, non essere citati significa restare invisibili proprio dove la domanda sta migrando.</p>
+
+      <p>La buona notizia è che sono problemi risolvibili, e per una realtà giovane e agile come la vostra lo sono più in fretta che per un incumbent. Ma hanno una caratteristica che li rende urgenti: <strong>ogni mese di attesa è un mese in cui un competitor con più contenuti e più prove sociali consolida la sua posizione</strong> nella vostra stessa nicchia.</p>
+    </div>
+  </section>
+
+  <!-- SEZIONE TECNICA -->
+  <section>
+    <div class="sec-label">Sezione tecnica</div>
+    <h2>I sintomi verificati (e perché contano)</h2>
+    <p class="lead">Rilievi emersi dall'analisi delle pagine principali. Sono <strong>sintomi</strong>, non il referto completo: servono a dimensionare il problema, non a consegnare la cura.</p>
+
+    <table>
+      <thead>
+        <tr><th style="width:34px;">#</th><th>Sintomo rilevato</th><th style="width:96px;">Area</th><th style="width:92px;">Gravità</th><th>Perché è un danno economico</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>1</strong></td><td><strong>Nessuna prenotazione consulenza online.</strong> L'unica via è un form generico "richiedi informazioni"; nessuna agenda, nessun "prenota una call", nessun percorso di qualifica.</td><td>Conversione</td><td><span class="badge b-crit">CRITICO</span></td><td>La domanda non si trasforma in appuntamenti: ogni lead richiede inseguimento manuale e molti si raffreddano.</td></tr>
+        <tr><td><strong>2</strong></td><td><strong>Form contatti non configurato.</strong> Compaiono campi segnaposto "New Field" nel modulo pubblico.</td><td>UX / Credibilità</td><td><span class="badge b-crit">CRITICO</span></td><td>Per chi vende innovazione digitale è un segnale contraddittorio che erode la fiducia nel momento del contatto.</td></tr>
+        <tr><td><strong>3</strong></td><td><strong>Servizi non "pacchettizzati".</strong> Nessuna offerta chiara, nessun punto di partenza (es. diagnosi, assessment iniziale), tutto rimandato a "richiedi informazioni".</td><td>Offerta / Conv.</td><td><span class="badge b-high">ALTO</span></td><td>Il cliente non capisce da dove iniziare né il valore: riduce la propensione a lasciare i dati.</td></tr>
+        <tr><td><strong>4</strong></td><td><strong>Nessun lead magnet.</strong> Zero risorse scaricabili (guide, checklist, whitepaper su ESG/5.0/CER) per catturare e qualificare contatti.</td><td>Lead gen</td><td><span class="badge b-high">ALTO</span></td><td>Si perde la maggior parte dei visitatori non ancora pronti a scrivere: niente database, niente nurturing.</td></tr>
+        <tr><td><strong>5</strong></td><td><strong>Nessuna prova sociale.</strong> Mancano clienti, case study, testimonianze, risultati misurabili.</td><td>Conversione</td><td><span class="badge b-high">ALTO</span></td><td>Nel B2B la fiducia si costruisce sui precedenti: senza, il rischio percepito frena la scelta.</td></tr>
+        <tr><td><strong>6</strong></td><td><strong>Contenuti minimi e immagini stock.</strong> Testi sintetici, nessun blog/approfondimento, foto generiche iStock.</td><td>Contenuti / SEO</td><td><span class="badge b-med">MEDIO</span></td><td>Poco da posizionare su Google e poco da leggere per chi vuole valutare la vostra competenza.</td></tr>
+        <tr><td><strong>7</strong></td><td><strong>Nessun segnale per le AI.</strong> Nessuno schema.org/JSON-LD rilevato, nessun llms.txt, nessuna ottimizzazione per essere citati.</td><td>AI / GEO</td><td><span class="badge b-high">ALTO</span></td><td>Invisibilità nelle risposte degli assistenti, il canale di ricerca che cresce più in fretta.</td></tr>
+        <tr><td><strong>8</strong></td><td><strong>Vincoli di piattaforma.</strong> Sito realizzato con builder register.it: limiti tipici su SEO avanzata, performance e personalizzazione.</td><td>Tecnologia</td><td><span class="badge b-med">MEDIO</span></td><td>Crescita futura limitata: integrazioni, landing page e ottimizzazioni diventano difficili o impossibili.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Il punto in cui il percorso si interrompe</h3>
+    <div class="flow">
+      <div class="step"><div class="n">Passo 1</div><div class="t">L'impresa vi trova</div><div class="d">Ricerca o passaparola</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">Passo 2</div><div class="t">Legge i servizi</div><div class="d">Elenco competenze, pochi approfondimenti</div></div>
+      <div class="arrow">→</div>
+      <div class="step broken"><div class="n">Passo 3</div><div class="t">Vuole valutarvi</div><div class="d">Niente case study, niente offerta chiara, niente risorse</div></div>
+      <div class="arrow">→</div>
+      <div class="step broken"><div class="n">Passo 4</div><div class="t">Vuole un confronto</div><div class="d">Solo form generico con campi "New Field"</div></div>
+      <div class="arrow">→</div>
+      <div class="step"><div class="n">Passo 5</div><div class="t">Contatto</div><div class="d">Se il lead non si è già raffreddato</div></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted);">La dispersione avviene ai passi 3 e 4: chi sta valutando non trova elementi per fidarsi né un modo semplice per procedere. Non è un problema di traffico, è un problema di cosa il sito fa con il traffico che arriva.</p>
+  </section>
+
+  <!-- COSTO DELL'INAZIONE -->
+  <section>
+    <div class="sec-label red">Il costo dell'inazione</div>
+    <h2>Quanto costa, in euro, continuare a rimandare</h2>
+    <p class="lead">Il danno ha tre componenti: due stimabili in euro, una strategica. Le cifre sono <strong>ipotesi di lavoro illustrative</strong>, su un modello trasparente: danno un ordine di grandezza e andranno validate con i vostri dati reali (traffico, opportunità, valore medio dei progetti, tasso di chiusura).</p>
+
+    <h3>Leva 1 — Progetti e consulenze non intercettati</h3>
+    <p>Ogni mese una quota di imprese che vi cerca non diventa opportunità perché il sito non la cattura, non la qualifica o non la convince. Il costo è il valore dei progetti che non entrano in pipeline.</p>
+
+    <table class="cost-table">
+      <thead>
+        <tr><th>Scenario</th><th>Ipotesi: progetti mancati / mese</th><th>Valore medio progetto</th><th>Costo / anno</th><th>Costo su 3 anni</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Prudente</strong></td><td>0,5 (1 ogni 2 mesi)</td><td>€5.000</td><td>€30.000</td><td>€90.000</td></tr>
+        <tr><td><strong>Base</strong></td><td>1</td><td>€8.000</td><td>€96.000</td><td>€288.000</td></tr>
+        <tr><td><strong>Alto</strong></td><td>1,5</td><td>€12.000</td><td>€216.000</td><td>€648.000</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12.5px;color:var(--muted);">Valori riferiti al <strong>valore del progetto</strong> (ricavo), non al margine. Non tutti i progetti in pipeline si chiudono: il modello va tarato sul vostro tasso di chiusura reale.</p>
+
+    <h3>Leva 2 — Inefficienza commerciale sui lead</h3>
+    <p>Un form generico produce contatti non qualificati che vanno capiti, richiamati e profilati a mano. È tempo dei fondatori — la risorsa più scarsa e costosa di una startup — speso in triaging invece che in consulenza e vendita. Su decine di contatti al mese, equivale a <strong>giornate intere</strong> sottratte ogni mese alle attività che fatturano.</p>
+
+    <h3>Leva 3 — Il canale che state regalando (strategica)</h3>
+    <p>Per una startup che deve costruirsi un nome, non essere citati dalle AI né posizionati sui temi della vostra nicchia è uno svantaggio che si <strong>accumula</strong>: chi oggi pubblica contenuti e si fa trovare consolida un vantaggio che domani costerà molto di più colmare.</p>
+
+    <div class="leak">
+      <div class="l1">Ordine di grandezza del costo dell'inazione</div>
+      <div class="l2">Da ~€30.000 a oltre €200.000 l'anno</div>
+      <div class="l3">Sulla sola leva dei progetti non intercettati, prima di contare il tempo commerciale sprecato e il canale AI. Nello scenario base, su 3 anni, si avvicina a <strong>€290.000</strong> di pipeline che non si genera — in una fase in cui per una startup ogni progetto conta doppio.</div>
+    </div>
+
+    <div class="callout alert">
+      <h4>Il punto decisivo</h4>
+      <p style="margin:6px 0 0;">Il costo dell'intervento è <strong>una tantum</strong> e per una realtà agile è contenuto. Il costo dell'inazione si <strong>ripete ogni mese</strong> e cresce man mano che i competitor presidiano la vostra nicchia. Anche nello scenario più prudente, la domanda non è "possiamo permetterci di intervenire?" ma <strong>"quante opportunità siamo disposti a perdere ancora?"</strong></p>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);">Nota di metodo: le cifre sono stime illustrative, non una misura dei vostri risultati. Il primo passo insieme è sostituirle con i vostri numeri reali per un business case preciso.</p>
+  </section>
+
+  <!-- VISIONE -->
+  <section>
+    <div class="sec-label">La direzione</div>
+    <h2>Cosa significa "salire di livello"</h2>
+    <p class="lead">Senza entrare nel come — che è il passo successivo — il traguardo si articola in tre orizzonti.</p>
+    <table>
+      <thead><tr><th style="width:210px;">Orizzonte</th><th>Cosa cambia per Eniminds</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Da vetrina a macchina di pipeline</strong></td><td>Il sito smette di essere un biglietto da visita e diventa il luogo che spiega il vostro valore, cattura i contatti e li trasforma in appuntamenti qualificati.</td></tr>
+        <tr><td><strong>Da contatto generico a consulenza prenotabile</strong></td><td>Chi è interessato trova un punto di partenza chiaro e un modo semplice per prenotare un confronto, mentre il vostro tempo si sposta dal triaging alla vendita.</td></tr>
+        <tr><td><strong>Da invisibile a citabile</strong></td><td>Contenuti e struttura rendono Eniminds autorevole per le persone e leggibile dalle macchine, presidiando la nicchia ESG/energia proprio dove la domanda sta migrando.</td></tr>
+      </tbody>
+    </table>
+    <p>Il tutto <strong>valorizzando ciò che già vi distingue</strong>: le credenziali dei fondatori, lo status di società benefit, la specializzazione sui temi più caldi del settore.</p>
+  </section>
+
+  <!-- PERCHÉ PRELIMINARE -->
+  <section>
+    <div class="sec-label">Perché questo documento si ferma qui</div>
+    <h2>È volutamente un assessment, non la soluzione</h2>
+    <p class="lead">Ho scelto di mostrarvi i sintomi e il costo dell'inazione, <strong>non</strong> il piano operativo dettagliato. Per due ragioni.</p>
+    <p><strong>Primo, onestà professionale.</strong> Un piano serio si costruisce sui vostri dati reali — traffico, opportunità generate, valore e durata media dei progetti, tasso di chiusura, obiettivi di crescita — non su ipotesi lette da fuori.</p>
+    <p><strong>Secondo, merito di un confronto.</strong> Le priorità giuste dipendono da dove volete portare Eniminds nei prossimi 12–24 mesi: su quali segmenti puntare (imprese, PA, condomini), con quali servizi trainanti, con quali risorse. Il piano nasce da lì.</p>
+  </section>
+
+  <!-- NEXT STEP -->
+  <section>
+    <div class="callout cta">
+      <h4>Il prossimo passo proposto</h4>
+      <p style="margin:6px 0 8px;">Un <strong>incontro operativo di 45–60 minuti</strong>, senza impegno, con tre obiettivi concreti:</p>
+      <ol style="margin:6px 0 8px;padding-left:20px;">
+        <li><strong>Validare il costo dell'inazione</strong> sostituendo le ipotesi con i vostri numeri reali (pipeline, valore progetti, tasso di chiusura).</li>
+        <li><strong>Concordare le priorità</strong> in base ai segmenti e ai servizi su cui volete crescere.</li>
+        <li><strong>Definire un primo perimetro di intervento</strong> con tempi, costi e ritorno atteso misurabili.</li>
+      </ol>
+      <p style="margin:6px 0 0;">Per renderlo utile fin da subito, è sufficiente avere: accesso in lettura alle statistiche del sito, una stima delle richieste mensili ricevute e il valore medio di un progetto. Al resto penso io.</p>
+    </div>
+  </section>
+
+  <div class="foot">
+    <strong>Valutazione preliminare per la Direzione — Eniminds S.r.l.</strong><br>
+    Documento riservato. Le stime economiche sono ipotesi di lavoro da validare con i dati interni prima di qualsiasi decisione di investimento. Questo assessment non costituisce un preventivo né un piano operativo.
+    <ul>
+      <li>Sito analizzato: <strong>https://www.eniminds.com/</strong></li>
+      <li>Pagine esaminate: homepage, Consulenze, Per Consumatori (imprese/PA), Per Condomini, Chi siamo</li>
+      <li>Ambito: criticità UI/UX, generazione lead, tecnologia, SEO e AI visibility + stima del costo dell'inazione</li>
+      <li>Prossimo passo: incontro operativo per validare il business case e definire il piano</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>
