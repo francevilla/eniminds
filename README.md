@@ -1,1 +1,78 @@
-# eniminds
+# Numina — React + Vite
+
+Rebrand di [www.eniminds.com](https://www.eniminds.com) costruito con **Node.js, React 19 e Vite 8**.
+Nessun WordPress, nessun PHP, nessun page builder: solo componenti React, CSS custom properties e
+animazioni di scroll con [Motion](https://motion.dev).
+
+## Avvio
+
+```bash
+npm install
+npm run dev      # http://localhost:8080 (host 0.0.0.0, pronto per il preview)
+npm run build    # build di produzione in dist/
+npm run preview  # serve la build
+```
+
+## Struttura
+
+```
+index.html              # entry HTML (Vite)
+vite.config.js           # host 0.0.0.0, porta 8080, allowedHosts per il preview
+src/
+  main.jsx               # bootstrap React
+  App.jsx                # router (react-router-dom v7)
+  content.js             # tutti i contenuti/copy in un unico modulo
+  styles/numina.css      # design tokens + componenti (ex rebrand/style.css)
+  components/
+    Layout.jsx           # header, nav, footer, scroll progress, transizioni pagina
+    LeadForm.jsx         # form qualificato (demo, nessun invio)
+    motion.jsx           # Reveal, Stagger, Parallax, CountUp (scroll animations)
+    ui.jsx               # Logo, CheckIcon, CtaBanner, PageHero, Checklist
+  pages/                 # Home, Servizi, Metodo, ChiSiamo, Risorse, Contatti, Blog, BlogPost
+  posts/                 # articoli in Markdown (frontmatter + corpo): un file = un articolo
+  blog.js                # loader dei post (glob import, bozze escluse in produzione)
+  components/MarketSection.jsx  # servizi di filiera (produttori, reseller, portfolio, dispacciamento, trading)
+public/
+  clone/                 # clone statico del sito originale (HTML/CSS/JS, immutato)
+  assets/                # SVG del brand
+  llms.txt robots.txt sitemap.xml
+```
+
+## Animazioni
+
+Le animazioni di scroll vivono in `src/components/motion.jsx` (Motion for React):
+
+- `<Reveal>` — fade/slide all'ingresso nel viewport;
+- `<Stagger>` + `<StaggerItem>` — ingresso scaglionato di griglie e card;
+- `<Parallax>` — parallasse sulle immagini/hero;
+- scroll progress bar e transizioni di pagina in `Layout.jsx`.
+
+Tutte rispettano `prefers-reduced-motion` e il contenuto resta visibile senza JavaScript.
+Per nuove animazioni: importa da `motion/react` e usa `useScroll`, `useTransform`,
+`useSpring`, `whileInView`.
+
+## Blog
+
+Il blog è pronto ma senza articoli: mostra uno stato vuoto curato con CTA verso Risorse e
+contatti. Per pubblicare, aggiungi un file `.md` in `src/posts/` (vedi `src/posts/README.md`):
+frontmatter con `title`, `description`, `date`, `author`, `tags`, `draft`. Le bozze
+(`draft: true`) si vedono solo in `npm run dev`. Rendering Markdown con `react-markdown` +
+`remark-gfm`.
+
+## Clone del sito originale
+
+Il clone statico di eniminds.com è servito da `public/clone/` ed è raggiungibile su
+`/clone/index.html`. Non è stato convertito in React: resta la fotografia fedele del sito
+precedente per confronto.
+
+## Documentazione
+
+- `ANALISI.md` — mappatura sintomo dell'assessment → skill → correzione.
+- `Report_Eniminds_CEO_Preliminare.*` e `Pitch_Eniminds_CEO.*` — assessment originale.
+- `.agents/skills/*` — skill usate per strategia, copy, CRO, SEO e AI visibility.
+
+## Note
+
+- I moduli (contatti, newsletter) sono dimostrativi: non trasmettono dati.
+- Il dominio `www.numina.energy` in sitemap/robots/llms.txt è segnaposto.
+- Il nome "Numina" è una proposta creativa: verificare dominio e marchio prima dell'uso reale.
