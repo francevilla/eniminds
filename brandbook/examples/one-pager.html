@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Numina — One-pager servizio</title>
+<style>
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#e9e7df;color:#10231d;line-height:1.6;font-size:15px}
+  .page{width:210mm;min-height:297mm;background:#f7f5ee;padding:20mm 22mm;display:flex;flex-direction:column}
+  header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0c2b23;padding-bottom:14px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{width:38px;height:38px}
+  .brand strong{font-family:Georgia,serif;font-size:23px;font-weight:400}
+  header span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#64746d}
+  .kicker{margin-top:30px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#175c48}
+  h1{font-family:Georgia,serif;font-weight:400;font-size:36px;line-height:1.15;margin:10px 0 12px}
+  .lead{font-size:17px;color:#3b4f47;max-width:160mm}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+  .card{background:#fff;border:1px solid #dcded2;border-radius:12px;padding:20px 22px}
+  .card h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#175c48;margin-bottom:10px}
+  ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  li{padding-left:20px;position:relative;font-size:14px;color:#3b4f47}
+  li::before{content:"→";position:absolute;left:0;color:#175c48;font-weight:700}
+  .dark{background:#0c2b23;color:#e6efe9;border:none}
+  .dark h2{color:#d8f26a}
+  .dark li{color:#bfd2c8}
+  .dark li::before{color:#d8f26a}
+  .cta{margin-top:20px;background:#175c48;color:#fff;border-radius:12px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:20px}
+  .cta h2{font-family:Georgia,serif;font-weight:400;font-size:24px;margin-bottom:4px}
+  .cta p{color:#d6e6dd;font-size:14px;margin:0}
+  .cta .btn{background:#d8f26a;color:#0c2b23;text-decoration:none;font-weight:700;font-size:14px;padding:13px 22px;border-radius:999px;white-space:nowrap}
+  .note{margin-top:16px;font-size:11.5px;color:#64746d}
+  footer{margin-top:auto;padding-top:20px;border-top:1px solid #dcded2;font-size:11px;color:#64746d;display:flex;justify-content:space-between;gap:12px}
+  @media print{body{background:#fff}.page{width:210mm;height:297mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<section class="page">
+  <header>
+    <div class="brand"><img src="../assets/logo.svg" alt=""><span><strong>numina</strong></span></div>
+    <span>Scheda servizio · Energy management</span>
+  </header>
+
+  <p class="kicker">Check-up Energetico</p>
+  <h1>Prima si capisce. Poi si risparmia.</h1>
+  <p class="lead">Lettura tecnica di bollette, contratti e consumi per imprese che vogliono sapere dove finiscono i costi energetici. L'output non è una presentazione: è una lista di azioni in ordine di ritorno.</p>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Quando serve</h2>
+      <ul>
+        <li>Bollette in aumento senza una spiegazione tecnica.</li>
+        <li>Contratti da rinnovare o verificare.</li>
+        <li>Richieste ESG o audit che partono dai consumi.</li>
+        <li>Investimenti 4.0/5.0 da dimensionare.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Cosa porti</h2>
+      <ul>
+        <li>Due o tre bollette recenti per utenza.</li>
+        <li>Contratti energia, se disponibili.</li>
+        <li>Obiettivi e scadenze dell'organizzazione.</li>
+        <li>Eventuali audit, perizie o curve di carico.</li>
+      </ul>
+    </div>
+    <div class="card dark">
+      <h2>Cosa ottieni</h2>
+      <ul>
+        <li>Mappa dei consumi e delle anomalie.</li>
+        <li>Tre azioni prioritarie, in ordine di ritorno.</li>
+        <li>Indicazione su diagnosi, monitoraggio e perimetro.</li>
+        <li>Sintesi scritta entro 5 giorni lavorativi.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Cosa non promettiamo</h2>
+      <ul>
+        <li>Un risparmio prima di aver letto i dati.</li>
+        <li>Una perizia senza i requisiti.</li>
+        <li>Un report cosmetico per l'archivio.</li>
+        <li>Un preventivo prima del perimetro scritto.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h2>Assessment iniziale gratuito</h2>
+      <p>45 minuti · online o a Bologna · nessun impegno</p>
+    </div>
+    <a class="btn" href="https://www.numina.energy/contatti">Prenota</a>
+  </div>
+  <p class="note">Le attività successive sono preventivate per iscritto dopo l'assessment. Le agevolazioni citate sono soggette ai requisiti di legge e alle finestre vigenti. Tempi e output indicati sono quelli standard del servizio.</p>
+
+  <footer>
+    <span>Numina S.r.l. · San Lazzaro di Savena (BO) · info@numina.energy</span>
+    <span>v1.0 · 12/2026</span>
+  </footer>
+</section>
+</body>
+</html>

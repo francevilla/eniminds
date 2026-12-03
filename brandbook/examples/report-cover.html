@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Numina — Copertina report</title>
+<style>
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#e9e7df;color:#10231d;line-height:1.6}
+  .page{position:relative;width:210mm;min-height:297mm;background:#f7f5ee;padding:26mm 24mm;display:flex;flex-direction:column}
+  .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0c2b23;padding-bottom:16px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand img{width:44px;height:44px}
+  .brand strong{font-family:Georgia,serif;font-size:26px;font-weight:400}
+  .meta{text-align:right;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#64746d;line-height:1.8}
+  .kicker{margin-top:44px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#175c48}
+  h1{font-family:Georgia,serif;font-weight:400;font-size:44px;line-height:1.12;letter-spacing:-.5px;margin:16px 0 18px;max-width:150mm}
+  .sub{font-size:18px;color:#3b4f47;max-width:150mm}
+  .scope{margin-top:40px;border:1px solid #dcded2;border-left:5px solid #175c48;background:#fff;border-radius:0 12px 12px 0;padding:22px 26px}
+  .scope h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#175c48;margin-bottom:12px}
+  .scope dl{display:grid;grid-template-columns:42mm 1fr;gap:8px 18px;font-size:14px}
+  .scope dt{font-weight:700;color:#0c2b23}
+  .scope dd{color:#3b4f47}
+  .hyp{margin-top:22px;background:#0c2b23;color:#e6efe9;border-radius:12px;padding:22px 26px}
+  .hyp h2{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#d8f26a;margin-bottom:10px}
+  .hyp p{font-size:14px;color:#bfd2c8;margin:0}
+  .foot{margin-top:auto;padding-top:26px;border-top:1px solid #dcded2;font-size:11.5px;color:#64746d;display:flex;justify-content:space-between;gap:14px}
+  @media print{body{background:#fff}.page{width:210mm;height:297mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<section class="page">
+  <div class="top">
+    <div class="brand"><img src="../assets/logo.svg" alt=""><span><strong>numina</strong></span></div>
+    <div class="meta">Report tecnico<br>v1.0 · 3 dicembre 2026<br>Riservato</div>
+  </div>
+
+  <p class="kicker">Diagnosi e piano operativo</p>
+  <h1>Titolo del report: oggetto, perimetro, risultato atteso</h1>
+  <p class="sub">Una riga che spiega cosa contiene il documento e quale decisione supporta. Niente executive summary decorativi.</p>
+
+  <div class="scope">
+    <h2>Perimetro e condizioni al contorno</h2>
+    <dl>
+      <dt>Cliente</dt><dd>[Ragione sociale, sede, referente]</dd>
+      <dt>Perimetro</dt><dd>[Siti, linee, utenze, periodo di misura]</dd>
+      <dt>Dati usati</dt><dd>[Bollette, curve di carico, contratti, audit — con date]</dd>
+      <dt>Metodo</dt><dd>[Norme e procedure applicate, strumenti, assunzioni]</dd>
+      <dt>Output</dt><dd>[Diagnosi, piano, perizia, report — e formato]</dd>
+      <dt>Limiti</dt><dd>[Cosa non è stato misurato e cosa resta da validare]</dd>
+    </dl>
+  </div>
+
+  <div class="hyp">
+    <h2>Ipotesi e fonti</h2>
+    <p>Ogni valore è accompagnato da fonte, unità, periodo e perimetro. Le stime sono marcate come tali e accompagnate dal modello con cui validarle. Le agevolazioni citate sono soggette ai requisiti di legge e alle finestre vigenti.</p>
+  </div>
+
+  <div class="foot">
+    <span>Numina S.r.l. · San Lazzaro di Savena (BO) · info@numina.energy</span>
+    <span>Documento 01 / 01</span>
+  </div>
+</section>
+</body>
+</html>
