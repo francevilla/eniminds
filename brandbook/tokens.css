@@ -1,0 +1,107 @@
+/* ==========================================================================
+   NUMINA — Design tokens
+   Fonte di verità per colore, tipografia, spazio, forma, movimento.
+   Versione 1.0 — 2026-12-03
+
+   Regole rapide:
+   - Il verde è il brand. Il lime è SOLO un accento (mai testo lungo, mai sfondi ampi).
+   - Testo: --ink su --canvas / --panel / --card. Mai testo lime su bianco.
+   - Il colore non comunica da solo: affiancare sempre etichetta o icona.
+   ========================================================================== */
+
+:root {
+  /* --- Colore: neutri e superfici --------------------------------------- */
+  --numina-ink: #10231d;        /* testo primario */
+  --numina-ink-2: #3b4f47;      /* testo secondario, body lungo */
+  --numina-muted: #64746d;      /* metadati, didascalie (vedi limiti sotto) */
+  --numina-canvas: #f7f5ee;     /* sfondo pagina */
+  --numina-panel: #eef0e6;      /* sezioni alternate */
+  --numina-card: #ffffff;       /* card, moduli */
+  --numina-line: #dcded2;       /* bordi e divisori */
+
+  /* --- Colore: brand ----------------------------------------------------- */
+  --numina-green: #175c48;      /* primario: link, CTA, icone */
+  --numina-green-deep: #0c2b23; /* hero, footer, superfici scure */
+  --numina-lime: #d8f26a;       /* accento: CTA su scuro, highlight, focus dati */
+  --numina-lime-soft: #e7f2d3;  /* sfondi tenui, hover, chip */
+
+  /* --- Colore: stati (dati e interfaccia) ------------------------------- */
+  --numina-ok: #2e7d4f;         /* valore verificato / esito positivo */
+  --numina-warn: #9a6a00;       /* attenzione / dato da validare */
+  --numina-error: #a33128;      /* errore / vincolo bloccante */
+
+  /* --- Tipografia -------------------------------------------------------- */
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --text-xs: 0.75rem;    /* 12px — label, note */
+  --text-sm: 0.8125rem;  /* 13px — eyebrow, meta */
+  --text-base: 1rem;     /* 16px — UI, form */
+  --text-md: 1.0625rem;  /* 17px — body */
+  --text-lg: 1.25rem;    /* 20px — lead */
+  --text-xl: 1.375rem;   /* 22px — h3 */
+  --text-2xl: clamp(1.75rem, 3.5vw, 2.625rem); /* h2 */
+  --text-3xl: clamp(2.375rem, 5.4vw, 4rem);    /* h1 */
+
+  --leading-tight: 1.12;
+  --leading-body: 1.65;
+  --tracking-eyebrow: 0.18em;
+
+  /* --- Spazio (scala 4px) ------------------------------------------------ */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 88px;   /* padding sezione desktop */
+  --space-10: 120px;
+
+  /* --- Forma ------------------------------------------------------------- */
+  --radius-sm: 9px;
+  --radius: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --border: 1px solid var(--numina-line);
+  --shadow: 0 16px 40px rgba(12, 43, 35, 0.10);
+  --shadow-hero: 0 30px 70px rgba(0, 0, 0, 0.34);
+  --max-width: 1160px;
+
+  /* --- Movimento --------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-base: 350ms;
+  --duration-slow: 600ms;
+}
+
+/* ==========================================================================
+   ACCESSIBILITÀ — coppie verificate (WCAG 2.2)
+
+   AA (>= 4.5:1, testo normale):
+     ink su canvas 15.04 · ink su panel 14.25 · ink su card 16.40
+     ink-2 su canvas 8.04 · ink-2 su panel 7.62 · ink-2 su card 8.77
+     green su canvas 7.23 · green su card 7.89 · green su panel 6.86
+     green-deep su canvas 13.89 · green-deep su card 15.16
+     lime su green 6.32 · lime su green-deep 12.15
+     card (bianco) su green 7.89 · card su green-deep 15.16
+     muted su canvas 4.52 · muted su card 4.93
+
+   SOLO TESTO GRANDE (>= 18.66px bold o 24px regular, >= 3:1):
+     muted su panel 4.28 · muted su lime 3.95 · muted su green-deep 3.08
+
+   VIETATO:
+     lime su bianco/canvas/panel (contrasto insufficiente)
+     muted per testo corrente su panel
+     verde su verde (qualsiasi coppia green / green-deep)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

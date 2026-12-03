@@ -38,6 +38,14 @@ public/
   llms.txt robots.txt sitemap.xml
 ```
 
+## Brandbook
+
+La cartella `brandbook/` contiene il brandbook completo: `index.html` (consultabile, con
+stampa/salvataggio PDF), `BRANDBOOK.md` (piattaforma, voce, lessico, governance),
+`tokens.css` / `tokens.json` (design token e contrasti WCAG) e `examples/` (firma email,
+slide, report, one-pager). Principi: professionalità, evidence based, ingegneria, dati
+scientifici, zero fuffa.
+
 ## Animazioni
 
 Le animazioni di scroll vivono in `src/components/motion.jsx` (Motion for React):

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Numina — Brandbook</title>
+<meta name="description" content="Brandbook Numina: professionalità, evidence based, ingegneria, dati scientifici, zero fuffa. Siamo ingegneri, non venditori.">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--font-body);color:var(--numina-ink);background:var(--numina-canvas);line-height:var(--leading-body);font-size:17px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .hero{background:var(--numina-green-deep);color:#e6efe9;padding:88px 0 76px}
+  .hero h1{font-family:var(--font-display);font-weight:400;font-size:clamp(40px,6vw,68px);line-height:1.05;margin:0 0 18px;color:#fff;letter-spacing:-.02em}
+  .hero h1 span{color:var(--numina-lime)}
+  .hero p{max-width:680px;font-size:20px;color:#bfd2c8;margin:0 0 12px}
+  .hero .meta{margin-top:28px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#829d90}
+  nav.toc{position:sticky;top:0;z-index:10;background:rgba(247,245,238,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--numina-line)}
+  nav.toc .wrap{display:flex;gap:6px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+  nav.toc a{font-size:13px;font-weight:600;color:var(--numina-ink-2);text-decoration:none;padding:7px 11px;border-radius:999px}
+  nav.toc a:hover{background:var(--numina-lime-soft);color:var(--numina-green-deep)}
+  section{padding:64px 0;border-bottom:1px solid var(--numina-line)}
+  section.alt{background:var(--numina-panel)}
+  h2{font-family:var(--font-display);font-weight:400;font-size:clamp(28px,3.5vw,40px);margin:0 0 10px;letter-spacing:-.015em}
+  h3{font-family:var(--font-display);font-weight:400;font-size:23px;margin:34px 0 10px}
+  .kicker{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--numina-green);margin:0 0 12px}
+  .lead{font-size:20px;color:var(--numina-ink-2);max-width:760px}
+  .grid{display:grid;gap:18px;margin-top:30px}
+  .g5{grid-template-columns:repeat(5,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--numina-card);border:var(--border);border-radius:var(--radius);padding:24px}
+  .card h3{margin:0 0 8px;font-size:20px}
+  .card p{margin:0;font-size:14.5px;color:var(--numina-ink-2)}
+  .principle{font-family:var(--font-display);font-size:clamp(26px,3.6vw,40px);line-height:1.25;border-left:5px solid var(--numina-green);padding-left:24px;margin:30px 0;max-width:840px}
+  table{width:100%;border-collapse:collapse;background:var(--numina-card);border:var(--border);border-radius:var(--radius);overflow:hidden;margin-top:24px;font-size:14.5px}
+  th,td{padding:13px 15px;text-align:left;border-bottom:1px solid var(--numina-line);vertical-align:top}
+  th{background:var(--numina-green-deep);color:#fff;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  tr:last-child td{border-bottom:none}
+  .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+  .swatch{border-radius:var(--radius);overflow:hidden;border:var(--border);background:var(--numina-card)}
+  .swatch .chip{height:110px;display:flex;align-items:flex-end;padding:12px;font-size:12px;font-weight:700;letter-spacing:.06em}
+  .swatch .info{padding:14px 16px}
+  .swatch .info strong{display:block;font-size:14px}
+  .swatch .info code{font-family:var(--font-mono);font-size:12.5px;color:var(--numina-ink-2)}
+  .swatch .info span{display:block;font-size:12.5px;color:var(--numina-muted);margin-top:4px}
+  .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .pair .sample{border-radius:var(--radius);padding:26px;border:var(--border)}
+  .sample .big{font-family:var(--font-display);font-size:30px;margin:0 0 8px}
+  .sample p{margin:0;font-size:15px}
+  .type-sample{background:var(--numina-card);border:var(--border);border-radius:var(--radius);padding:32px;margin-top:26px}
+  .type-sample .display{font-family:var(--font-display);font-size:clamp(32px,4.5vw,52px);line-height:1.08;margin:0 0 14px}
+  .type-sample .mono{font-family:var(--font-mono);font-size:14px;color:var(--numina-green);background:var(--numina-panel);padding:3px 8px;border-radius:6px}
+  .do-dont{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+  .do-dont .card{border-top:5px solid var(--numina-green)}
+  .do-dont .dont{border-top-color:var(--numina-error)}
+  .do-dont .dont h3{color:var(--numina-error)}
+  ul.clean{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+  ul.clean li{padding-left:24px;position:relative;font-size:15px;color:var(--numina-ink-2)}
+  ul.clean li::before{content:"→";position:absolute;left:0;color:var(--numina-green);font-weight:700}
+  .dont ul.clean li::before{content:"✕";color:var(--numina-error)}
+  .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:5px 11px;background:var(--numina-lime-soft);color:var(--numina-green-deep);margin:0 6px 6px 0}
+  .quote{font-family:var(--font-display);font-size:25px;line-height:1.4;color:var(--numina-green-deep);border-left:4px solid var(--numina-lime);padding:6px 0 6px 22px;margin:28px 0;max-width:820px}
+  .footer{background:var(--numina-green-deep);color:#829d90;padding:40px 0;font-size:13px}
+  .footer strong{color:#fff}
+  .logo-row{display:flex;gap:28px;align-items:center;flex-wrap:wrap;margin-top:26px}
+  .logo-box{border-radius:var(--radius);padding:28px 34px;display:flex;align-items:center;gap:14px}
+  .logo-box img{width:58px;height:58px}
+  .logo-box .name{font-family:var(--font-display);font-size:34px}
+  .note{font-size:13.5px;color:var(--numina-ink-2);background:var(--numina-card);border:var(--border);border-radius:var(--radius);padding:18px 22px;margin-top:24px}
+  @media(max-width:900px){.g5{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}.swatches{grid-template-columns:1fr 1fr}}
+  @media(max-width:640px){.g5,.g3,.g2,.do-dont,.pair{grid-template-columns:1fr}.swatches{grid-template-columns:1fr 1fr}section{padding:48px 0}}
+  @media print{
+    nav.toc{display:none}
+    body{background:#fff;font-size:11pt}
+    .hero{padding:36px 0;background:#fff;color:var(--numina-ink);border-bottom:3px solid var(--numina-green-deep)}
+    .hero h1{color:var(--numina-green-deep);font-size:34pt}
+    .hero h1 span{color:var(--numina-green)}
+    .hero p{color:var(--numina-ink-2)}
+    .hero .meta{color:var(--numina-muted)}
+    section{padding:28px 0;break-inside:avoid}
+    .card,.swatch,table,.type-sample{break-inside:avoid}
+    a{color:inherit;text-decoration:none}
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="meta">Brandbook · v1.0 · 3 dicembre 2026</p>
+    <h1>Numina<br><span>Siamo ingegneri, non venditori.</span></h1>
+    <p>Professionalità, evidence based, ingegneria, dati scientifici, zero fuffa. Questo documento traduce i valori in regole di voce, immagine e comportamento.</p>
+    <p class="meta">Uso interno e partner · Documento sorgente: BRANDBOOK.md · Token: tokens.css / tokens.json</p>
+  </div>
+</header>
+
+<nav class="toc" aria-label="Indice">
+  <div class="wrap">
+    <a href="#principi">Principi</a>
+    <a href="#piattaforma">Piattaforma</a>
+    <a href="#voce">Voce</a>
+    <a href="#scrittura">Scrittura</a>
+    <a href="#logo">Logo</a>
+    <a href="#colore">Colore</a>
+    <a href="#tipografia">Tipografia</a>
+    <a href="#applicazioni">Applicazioni</a>
+    <a href="#checklist">Checklist</a>
+  </div>
+</nav>
+
+<main>
+<section id="principi">
+  <div class="wrap">
+    <p class="kicker">01 · Fondamenta</p>
+    <h2>Cinque valori, un solo criterio di decisione</h2>
+    <p class="lead">Se una frase, un colore o una proposta potrebbe essere firmata da un venditore, non è Numina. I valori non sono decorazione: sono il filtro con cui approviamo il lavoro.</p>
+    <p class="principle">"Prima il fatto, poi l'aggettivo. Se togliendo l'aggettivo la frase non perde nulla, toglilo."</p>
+    <div class="grid g5">
+      <div class="card"><h3>Professionalità</h3><p>Perimetro scritto, scadenze rispettate, documenti verificabili, conflitti dichiarati.</p></div>
+      <div class="card"><h3>Evidence based</h3><p>Ogni affermazione ha una fonte, un dato o un metodo. Le stime sono dichiarate come stime.</p></div>
+      <div class="card"><h3>Ingegneria</h3><p>Il problema si scompone, si misura, si risolve, si verifica. Niente tecnologia fine a sé stessa.</p></div>
+      <div class="card"><h3>Dati scientifici</h3><p>Unità di misura, condizioni al contorno, incertezza, riproducibilità.</p></div>
+      <div class="card"><h3>Zero fuffa</h3><p>Se non serve, non si scrive. Se non lo sappiamo, si dice.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="piattaforma" class="alt">
+  <div class="wrap">
+    <p class="kicker">02 · Piattaforma di marca</p>
+    <h2>Cosa siamo, per chi, contro cosa</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Scopo</h3><p>Rendere le decisioni energetiche e di sostenibilità misurabili, verificabili e difendibili.</p></div>
+      <div class="card"><h3>Posizionamento</h3><p>Consulenza ingegneristica indipendente per organizzazioni energivore, enti e condomìni. Non vendiamo impianti o contratti: vendiamo competenza, misura e verifica.</p></div>
+      <div class="card"><h3>Promessa pubblica</h3><p><strong>Energia sotto controllo. Crescita che si dimostra.</strong><br>Un solo piano che collega energia, ESG e incentivi.</p></div>
+      <div class="card"><h3>Cosa non siamo</h3><p>Non un fornitore di impianti. Non un venditore di contratti. Non un'agenzia che "racconta" la sostenibilità. Non promettiamo incentivi o classifiche: li verifichiamo.</p></div>
+    </div>
+    <div class="quote">"Un buon consulente non serve solo a dire sì. Se i numeri non tornano, lo diciamo all'assessment e ti risparmiamo il progetto."</div>
+    <h3>Disqualificatori</h3>
+    <p class="lead">Diciamo no a chi chiede un numero prima dei dati, vuole un report cosmetico, cerca una perizia senza requisiti o non accetta un perimetro scritto.</p>
+  </div>
+</section>
+
+<section id="voce">
+  <div class="wrap">
+    <p class="kicker">03 · Personalità e voce</p>
+    <h2>Il tecnico affidabile, non il guru</h2>
+    <p class="lead">Archetipo: Sage + Craftsman. La voce è fissa; il tono cambia per contesto.</p>
+    <table>
+      <thead><tr><th>Siamo</th><th>Non siamo</th><th>Tono per contesto</th><th>Esempio</th></tr></thead>
+      <tbody>
+        <tr><td>Precisi</td><td>Pignoli</td><td>Homepage</td><td>"Prima si capisce. Poi si risparmia."</td></tr>
+        <tr><td>Diretti</td><td>Bruschi</td><td>Proposta</td><td>"Il risparmio atteso è X, nelle ipotesi Y."</td></tr>
+        <tr><td>Curiosi di dati</td><td>Modaioli</td><td>Blog</td><td>"Apri la bolletta. La voce è la terza riga."</td></tr>
+        <tr><td>Prudenti</td><td>Allarmisti</td><td>Social</td><td>"Un dato, una fonte, una conseguenza operativa."</td></tr>
+        <tr><td>Indipendenti</td><td>Autoreferenziali</td><td>Email</td><td>"Se non è una priorità, dimmelo: non ti riscrivo."</td></tr>
+        <tr><td>Didattici</td><td>Paternalisti</td><td>Errore</td><td>"Manca un campo. I dati inseriti restano nel modulo."</td></tr>
+      </tbody>
+    </table>
+    <h3>Scale di voce</h3>
+    <p><span class="badge">Formale 4/10</span><span class="badge">Serio 3/10</span><span class="badge">Tecnico 6/10</span><span class="badge">Audace 6/10</span></p>
+    <p class="lead" style="font-size:16px">Il termine tecnico si usa quando serve, sempre spiegato. L'affermazione netta si usa solo se dimostrabile.</p>
+  </div>
+</section>
+
+<section id="scrittura" class="alt">
+  <div class="wrap">
+    <p class="kicker">04 · Scrittura</p>
+    <h2>Le 7 regole e il lessico</h2>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Le regole</h3>
+        <ul class="clean">
+          <li>Prima il fatto, poi l'aggettivo.</li>
+          <li>Numero = valore + unità + periodo + perimetro + fonte.</li>
+          <li>Dichiara l'incertezza: "stimiamo", "nelle ipotesi".</li>
+          <li>Una idea per frase, due punti per paragrafo.</li>
+          <li>Verbi attivi. Il lettore è il protagonista.</li>
+          <li>Niente paura inventata: scenari espliciti, non allarmi.</li>
+          <li>Niente claim regolati senza revisione umana.</li>
+        </ul>
+      </div>
+      <div class="card dont">
+        <h3>Parole vietate</h3>
+        <ul class="clean">
+          <li>rivoluzionario, disruptive, game changer</li>
+          <li>leader, best in class, eccellenza, #1</li>
+          <li>sinergie, soluzioni a 360°, one-stop shop</li>
+          <li>seamless, robusto, potente, streamline</li>
+          <li>unlock, unleash, "sblocca il potenziale"</li>
+          <li>100% green, zero emissioni, garantito</li>
+          <li>"non è X, è Y" · "E il risultato?" · em dash nei titoli</li>
+        </ul>
+      </div>
+    </div>
+    <h3>Prima / dopo</h3>
+    <table>
+      <thead><tr><th>Fuffa</th><th>Numina</th></tr></thead>
+      <tbody>
+        <tr><td>"Soluzioni a 360° per la transizione energetica"</td><td>"Diagnosi, piano e verifica: un solo progetto per energia, ESG e incentivi."</td></tr>
+        <tr><td>"Leader nell'innovazione sostenibile"</td><td>"Startup innovativa e benefit. Founder accreditato MIMIT."</td></tr>
+        <tr><td>"Risparmio garantito sulle bollette"</td><td>"Il risparmio atteso si stima dopo la lettura dei dati."</td></tr>
+        <tr><td>"Report ESG di eccellenza"</td><td>"Baseline, perimetro e fonti: un report che regge l'auditor."</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><strong>Regola sulle prove:</strong> niente loghi cliente, testimonianze, premi, certificazioni o contatori senza documento e autorizzazione scritta. Le stime illustrative si etichettano come ipotesi di lavoro e indicano come validarle.</div>
+  </div>
+</section>
+
+<section id="logo">
+  <div class="wrap">
+    <p class="kicker">05 · Marchio</p>
+    <h2>Logo e clear space</h2>
+    <p class="lead">Tre aste collegate e un punto lime. Il punto è il dato: l'elemento che rende la forma leggibile.</p>
+    <div class="logo-row">
+      <div class="logo-box" style="background:var(--numina-canvas);border:var(--border)">
+        <img src="assets/logo.svg" alt="Logo Numina"><span class="name">numina</span>
+      </div>
+      <div class="logo-box" style="background:var(--numina-green-deep)">
+        <img src="assets/logo.svg" alt="Logo Numina su fondo scuro"><span class="name" style="color:#fff">numina</span>
+      </div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>Regole</h3><ul class="clean">
+        <li>Clear space: almeno 1× l'altezza del punto su ogni lato.</li>
+        <li>Minimo 24 px digitale, 8 mm stampa.</li>
+        <li>Non stirare, ruotare, ricolorare, ombreggiare o ricreare con un font.</li>
+        <li>Co-branding: separazione netta, mai fondere i marchi.</li>
+      </ul></div>
+      <div class="card"><h3>Sbagliato</h3><ul class="clean">
+        <li>Logo lime su bianco.</li>
+        <li>Logo su fotografia senza contrasto.</li>
+        <li>Punto sostituito da simboli o emoji.</li>
+        <li>Payoff aggiunto dentro il marchio.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="colore" class="alt">
+  <div class="wrap">
+    <p class="kicker">06 · Colore</p>
+    <h2>Verde come metodo, lime come evidenza</h2>
+    <p class="lead">Proporzione: 70% canvas/panel · 20% ink · 8% green · 2% lime. Se il lime supera il 5% della pagina, è troppo.</p>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#0c2b23;color:#d8f26a">GREEN DEEP</div><div class="info"><strong>green-deep</strong><code>#0c2b23</code><span>Hero, footer, superfici scure</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#175c48;color:#fff">GREEN</div><div class="info"><strong>green</strong><code>#175c48</code><span>CTA, link, icone, accenti</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#d8f26a;color:#0c2b23">LIME</div><div class="info"><strong>lime</strong><code>#d8f26a</code><span>CTA su scuro, highlight, dato</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#e7f2d3;color:#0c2b23">LIME SOFT</div><div class="info"><strong>lime-soft</strong><code>#e7f2d3</code><span>Hover, chip, fondi tenui</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#10231d;color:#fff">INK</div><div class="info"><strong>ink</strong><code>#10231d</code><span>Testo primario</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#3b4f47;color:#fff">INK 2</div><div class="info"><strong>ink-2</strong><code>#3b4f47</code><span>Testo secondario</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#f7f5ee;color:#10231d;border-bottom:1px solid #dcded2">CANVAS</div><div class="info"><strong>canvas</strong><code>#f7f5ee</code><span>Sfondo pagina</span></div></div>
+      <div class="swatch"><div class="chip" style="background:#eef0e6;color:#10231d">PANEL</div><div class="info"><strong>panel</strong><code>#eef0e6</code><span>Sezioni alternate</span></div></div>
+    </div>
+    <h3>Coppie verificate (WCAG 2.2)</h3>
+    <div class="pair">
+      <div class="sample" style="background:var(--numina-green-deep);color:#fff">
+        <p class="big" style="color:#fff">Dato leggibile</p>
+        <p style="color:#bfd2c8">Bianco su green-deep · 15.16:1</p>
+        <p style="color:#d8f26a">Lime su green-deep · 12.15:1</p>
+      </div>
+      <div class="sample" style="background:var(--numina-card)">
+        <p class="big">Testo primario</p>
+        <p style="color:#3b4f47">ink-2 su bianco · 8.77:1</p>
+        <p style="color:#175c48">green su bianco · 7.89:1</p>
+      </div>
+    </div>
+    <div class="note"><strong>Limiti:</strong> <code>muted</code> su <code>panel</code> è 4.28:1 — solo testo grande. Lime su bianco, canvas o panel è vietato. Il colore non comunica mai da solo: affiancare etichetta o icona.</div>
+  </div>
+</section>
+
+<section id="tipografia">
+  <div class="wrap">
+    <p class="kicker">07 · Tipografia</p>
+    <h2>Editoriale per i titoli, tecnica per il testo</h2>
+    <div class="type-sample">
+      <p class="display">Energia sotto controllo.<br>Crescita che si dimostra.</p>
+      <p class="lead">Georgia per i titoli e i numeri chiave. System sans per testo, interfaccia e moduli. Mono per dati, codici e formule.</p>
+      <p><span class="mono">ΔE = 42 kWh/m² · baseline 2024 · fonte: bollette</span></p>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>Display</h3><p>Georgia, peso 400–500. Titoli, numeri, citazioni. Mai tutto maiuscolo nei testi lunghi.</p></div>
+      <div class="card"><h3>Body</h3><p>System sans, 16–17 px, interlinea 1.65. Riga 60–76 caratteri. Un solo H1 per pagina.</p></div>
+      <div class="card"><h3>Mono</h3><p>Dati, unità, perimetri, formule, file. Mai per paragrafi di lettura.</p></div>
+    </div>
+    <h3>Movimento, spazio, forma</h3>
+    <p class="lead" style="font-size:16px">Curva <code>cubic-bezier(.22,1,.36,1)</code> · 150/350/600 ms · max width 1160 px · scala 4 px · raggi 9/14/22/pill. Il movimento spiega gerarchia, non decora. <code>prefers-reduced-motion</code> sempre rispettato.</p>
+  </div>
+</section>
+
+<section id="applicazioni" class="alt">
+  <div class="wrap">
+    <p class="kicker">08 · Applicazioni</p>
+    <h2>Esempi pronti all'uso</h2>
+    <div class="grid g2">
+      <div class="card"><h3>Firma email</h3><p>Nome, ruolo, contatti, sede, un solo link. Nessun claim.</p><p style="margin-top:12px"><a href="examples/email-signature.html">Apri l'esempio →</a></p></div>
+      <div class="card"><h3>Slide titolo</h3><p>16:9, fondo scuro, un titolo, un dato con fonte.</p><p style="margin-top:12px"><a href="examples/slide-title.html">Apri l'esempio →</a></p></div>
+      <div class="card"><h3>Copertina report</h3><p>Titolo, perimetro, periodo, versione, blocco "ipotesi e fonti".</p><p style="margin-top:12px"><a href="examples/report-cover.html">Apri l'esempio →</a></p></div>
+      <div class="card"><h3>One-pager servizio</h3><p>Problema, metodo, output, limiti, CTA. Stampabile A4.</p><p style="margin-top:12px"><a href="examples/one-pager.html">Apri l'esempio →</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="checklist">
+  <div class="wrap">
+    <p class="kicker">09 · Controllo qualità</p>
+    <h2>La checklist prima di pubblicare</h2>
+    <div class="grid g2">
+      <div class="card"><ul class="clean">
+        <li>Un solo messaggio principale e un prossimo passo chiaro.</li>
+        <li>Nessuna parola vietata; ogni numero ha fonte, unità, periodo, perimetro.</li>
+        <li>Claim ambientali, finanziari, legali e incentivi revisionati.</li>
+        <li>Logo con clear space; colori token; contrasto AA.</li>
+      </ul></div>
+      <div class="card"><ul class="clean">
+        <li>Un H1, titoli in ordine, link descrittivi, alt text.</li>
+        <li>Nessuna testimonianza, logo o premio senza autorizzazione.</li>
+        <li>Mobile e reduced motion verificati.</li>
+        <li>Se un dato manca: [NEED: ...] o non si pubblica.</li>
+      </ul></div>
+    </div>
+    <div class="note"><strong>Governance:</strong> owner = direzione Numina. Valori, posizionamento, logo e token si cambiano solo con revisione dell'owner e con una nuova versione del documento. Audit trimestrale su homepage, un preventivo, un report e tre post social.</div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <strong>Numina — Brandbook v1.0</strong> · 3 dicembre 2026<br>
+    Nome, dominio e contatti sono dimostrativi. Prima dell'uso pubblico: verifica marchio/dominio, dati societari, autorizzazioni e claim.<br>
+    Sorgente: BRANDBOOK.md · Token: tokens.css / tokens.json · Asset: assets/ · Esempi: examples/
+  </div>
+</footer>
+  <div class="print-bar"><button type="button" onclick="window.print()">Stampa / salva PDF</button></div>
+</body>
+</html>

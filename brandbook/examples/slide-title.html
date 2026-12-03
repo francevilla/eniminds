@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Numina — Slide titolo</title>
+<style>
+  @page{size:A4 landscape;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#e9e7df;color:#10231d}
+  .slide{position:relative;width:297mm;min-height:210mm;background:#0c2b23;color:#fff;padding:22mm 24mm;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+  .slide::after{content:"";position:absolute;right:-40mm;top:-40mm;width:170mm;height:170mm;border:1.5px solid rgba(216,242,106,.25);border-radius:50%;box-shadow:0 0 0 28mm rgba(216,242,106,.07),0 0 0 60mm rgba(216,242,106,.05)}
+  .kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#d8f26a;font-weight:700;margin-bottom:18px}
+  h1{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:52px;line-height:1.08;letter-spacing:-1px;max-width:190mm}
+  h1 span{color:#d8f26a}
+  .sub{margin-top:22px;font-size:20px;line-height:1.5;color:#bfd2c8;max-width:160mm}
+  .data{margin-top:34px;display:flex;gap:14px;align-items:baseline;border-top:1px solid rgba(255,255,255,.2);padding-top:20px;max-width:170mm}
+  .data strong{font-family:Georgia,serif;font-size:42px;color:#d8f26a;font-weight:400}
+  .data span{font-size:15px;color:#bfd2c8;line-height:1.5}
+  .data small{display:block;font-size:12px;color:#829d90;margin-top:4px}
+  .brandbar{position:absolute;left:24mm;bottom:14mm;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#829d90}
+  .pageno{position:absolute;right:24mm;bottom:14mm;font-size:12px;color:#829d90}
+  @media print{body{background:#fff}.slide{width:297mm;height:210mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<section class="slide">
+  <div class="kicker">Numina · Assessment energetico</div>
+  <h1>Energia sotto controllo.<br><span>Crescita che si dimostra.</span></h1>
+  <p class="sub">Un solo piano per energia, ESG e incentivi. Si parte dai dati, si scrive il perimetro, si verifica il risultato.</p>
+  <div class="data">
+    <strong>45 min</strong>
+    <span>Assessment iniziale gratuito
+      <small>Output: una priorità e un prossimo passo. Nessuna proposta automatica.</small>
+    </span>
+  </div>
+  <div class="brandbar">Numina · numina.energy</div>
+  <div class="pageno">01</div>
+</section>
+</body>
+</html>
