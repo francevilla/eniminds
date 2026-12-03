@@ -22,18 +22,25 @@ src/
   main.jsx               # bootstrap React
   App.jsx                # router (react-router-dom v7)
   content.js             # tutti i contenuti/copy in un unico modulo
-  styles/numina.css      # design tokens + componenti (ex rebrand/style.css)
+  styles/numina.css      # design system v2 "Il registro delle misure"
   components/
     Layout.jsx           # header, nav, footer, scroll progress, transizioni pagina
     LeadForm.jsx         # form qualificato (demo, nessun invio)
-    motion.jsx           # Reveal, Stagger, Parallax, CountUp (scroll animations)
-    ui.jsx               # Logo, CheckIcon, CtaBanner, PageHero, Checklist
+    motion.jsx           # Reveal, Stagger, Parallax, CountUp (reduced motion aware)
+    Dashboard.jsx        # tavole simulate: carico, CER, bolletta (dati demo)
+    ui.jsx               # Logo Quota, CheckIcon, CtaBanner, PageHero, Checklist
   pages/                 # Home, Servizi, Metodo, ChiSiamo, Risorse, Contatti, Blog, BlogPost
   posts/                 # articoli in Markdown (frontmatter + corpo): un file = un articolo
   blog.js                # loader dei post (glob import, bozze escluse in produzione)
   components/MarketSection.jsx  # servizi di filiera (produttori, reseller, portfolio, dispacciamento, trading)
   components/RegulatorioSection.jsx  # CACER e Tariffa Chiara con fonti
-  demo/                  # demo "Analisi bolletta": dati, funzioni pure, test, componente lazy
+  demo/                  # demo "Analisi bolletta": dati statici, Rete/Oneri separati, test
+  design-system.test.jsx # logo Quota, fix superfici scure, dati dashboard
+  css-cascade.test.jsx   # cascata CSS reale: titoli/testi su chiaro e scuro
+  a11y-audit.test.jsx    # heading, id, alt, button, ancore
+  app-smoke.test.jsx     # route e demo in jsdom
+  brandbook.test.js      # token, contrasti AA, asset satellite
+  ssr-check.test.jsx     # SSR delle pagine
   design/                # prompt per review OpenDesign (logo, layout, motion, dashboard)
 public/
   clone/                 # clone statico del sito originale (HTML/CSS/JS, immutato)
@@ -43,8 +50,9 @@ public/
 
 ## Brandbook
 
-La cartella `brandbook/` contiene il brandbook completo: `index.html` (consultabile, con
-stampa/salvataggio PDF), `BRANDBOOK.md` (piattaforma, voce, lessico, governance),
+La cartella `brandbook/` contiene il brandbook **v2.0** (direzione A "Il registro delle misure",
+marchio Quota): `index.html` (consultabile, con stampa/salvataggio PDF), `BRANDBOOK.md`
+(piattaforma, voce, lessico, governance),
 `tokens.css` / `tokens.json` (design token e contrasti WCAG) e `examples/` (firma email,
 slide, report, one-pager). Principi: professionalità, evidence based, ingegneria, dati
 scientifici, zero fuffa.
@@ -55,10 +63,10 @@ Le animazioni di scroll vivono in `src/components/motion.jsx` (Motion for React)
 
 - `<Reveal>` — fade/slide all'ingresso nel viewport;
 - `<Stagger>` + `<StaggerItem>` — ingresso scaglionato di griglie e card;
-- `<Parallax>` — parallasse sulle immagini/hero;
+- `<Parallax>` — mantenuto per compatibilità, solo su media reali (niente parallax decorativo);
 - scroll progress bar e transizioni di pagina in `Layout.jsx`.
 
-Tutte rispettano `prefers-reduced-motion` e il contenuto resta visibile senza JavaScript.
+Tutte rispettano `prefers-reduced-motion`; le tavole dashboard espongono sempre alternativa testuale o tabella.
 Per nuove animazioni: importa da `motion/react` e usa `useScroll`, `useTransform`,
 `useSpring`, `whileInView`.
 

@@ -1,21 +1,22 @@
 import { Link } from 'react-router-dom';
-import { FAQS, PACKAGES, SERVICES, STEPS } from '../content';
-import { CheckIcon, Checklist, CtaBanner, Eyebrow } from '../components/ui';
+import { FAQS, PACKAGES, STEPS } from '../content';
+import { CtaBanner, Eyebrow } from '../components/ui';
 import LeadForm, { ContactAside } from '../components/LeadForm';
-import { Parallax, Reveal, Stagger, StaggerItem } from '../components/motion';
+import { Reveal, Stagger, StaggerItem } from '../components/motion';
+import DashboardSection from '../components/Dashboard';
 import MarketSection from '../components/MarketSection';
 
 const PROBLEMS = [
-  ['Costi che non si spiegano.', 'Fatture e contratti senza una lettura tecnica: si paga senza sapere dove si perde margine.'],
-  ['ESG come adempimento.', "Dati raccolti una volta l'anno, senza un piano che li trasformi in competitività."],
-  ['Incentivi a rischio.', 'Perizie e pre-analisi preparate tardi, quando le finestre si stanno chiudendo.'],
+  ['Costi', 'Costi che non si spiegano.', 'Fatture e contratti senza una lettura tecnica: si paga senza sapere dove si perde margine.'],
+  ['Dati', 'ESG come adempimento.', "Dati raccolti una volta l'anno, senza un piano che li trasformi in competitività."],
+  ['Tempo', 'Incentivi a rischio.', 'Perizie e pre-analisi preparate tardi, quando le finestre si stanno chiudendo.'],
 ];
 
 const PROOF = [
-  ['Startup innovativa e benefit', 'costituita nel 2024'],
-  ['Esperienza ultradecennale', 'energia, innovazione, tutela consumatori'],
-  ['Accreditamento MIMIT', 'founder esperto di energia e innovazione'],
-  ['45 minuti per iniziare', 'assessment online o a Bologna'],
+  ['2024', 'startup innovativa e società benefit'],
+  ['45 min', 'assessment iniziale, online o a Bologna'],
+  ['Un piano', 'energia, ESG e incentivi collegati'],
+  ['Zero claim', 'nessun risparmio promesso senza dati'],
 ];
 
 const WHY = [
@@ -25,116 +26,163 @@ const WHY = [
   ['Società benefit.', 'La sostenibilità non è un servizio che vendiamo: è il modo in cui siamo costituiti.'],
 ];
 
+const HOME_SERVICES = [
+  { num: '01', title: 'Energia', text: 'Tutoraggio, diagnosi, verifica contrattuale e conciliazioni ARERA.', to: '/servizi#energia', cta: 'Energy management' },
+  { num: '02', title: 'Sostenibilità e carbon', text: 'Piani ESG e carbon management dai consumi reali.', to: '/servizi#esg', cta: 'Piani ESG e carbon' },
+  { num: '03', title: 'Innovazione e incentivi', text: '4.0, Transizione 5.0 e R&S: prima i requisiti, poi le perizie.', to: '/servizi#incentivi', cta: "Crediti d'imposta" },
+  { num: '04', title: 'Comunità energetiche', text: 'CER, gruppi di autoconsumo e autoconsumo a distanza.', to: '/servizi#cer', cta: 'Comunità energetiche' },
+  { num: '05', title: 'Diagnosi e perizie', text: 'D.Lgs. 102/2014 e perizie asseverate 4.0.', to: '/servizi#diagnosi', cta: 'Diagnosi e perizie' },
+  { num: '06', title: 'Finanza agevolata', text: "Bandi, crediti d'imposta e contributi: requisiti prima delle scadenze.", to: '/servizi#finanza-agevolata', cta: 'Finanza agevolata' },
+  { num: '07', title: 'Condomìni e immobili', text: "Gestione ordinaria e valore sostenibile dell'immobile.", to: '/servizi#condomini', cta: 'Servizi residenziali' },
+  { num: '08', title: 'Assessment iniziale', text: '45 minuti per capire da dove partire. Gratis e senza impegno.', to: '/metodo', cta: 'Come funziona' },
+  { num: '09', title: 'Mercato energetico', text: 'Produttori, reseller, portfolio, dispacciamento e trading.', to: '/servizi#mercato-energetico', cta: 'Servizi di filiera' },
+];
+
+function HeroSheet() {
+  return (
+    <div className="sheet">
+      <div className="sheet-head"><span>Scheda di lettura · A</span><span className="sim">Simulazione</span></div>
+      <div className="sheet-body">
+        <p className="sheet-title">Luce · seconda casa</p>
+        <p className="sheet-sub">Settembre 2026 · 49 kWh · 3 kW</p>
+        <div className="metric"><span>Vendita</span><b>31,52 €</b></div>
+        <div className="metric"><span>Rete</span><b>8,57 €</b></div>
+        <div className="metric"><span>Oneri di sistema</span><b>9,54 €</b></div>
+        <div className="metric"><span>Imposte</span><b>6,18 €</b></div>
+        <div className="metric"><span>Totale</span><b>55,81 €</b></div>
+        <div className="sheet-foot"><span>Fonte: bolletta di esempio</span><span>Δ fissa 7,92 €</span></div>
+      </div>
+      <div className="delta-badge">+7,92 €/mese<br />quota fissa non residente</div>
+    </div>
+  );
+}
+
 export default function Home() {
   return (
     <>
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <Reveal y={18}><Eyebrow light>Consulenza energia, ESG e innovazione</Eyebrow></Reveal>
+            <Reveal y={18}><p className="rule-label"><span className="n">01</span> Consulenza energia, ESG e innovazione</p></Reveal>
             <Reveal y={22} delay={0.05}>
               <h1>Energia sotto controllo. <em>Crescita che si dimostra.</em></h1>
             </Reveal>
             <Reveal y={22} delay={0.12}>
-              <p className="lead">Aiutiamo imprese, enti e condomìni a tagliare i costi energetici, rendicontare l&apos;impatto ESG e accedere agli incentivi 4.0 e 5.0, con un piano unico e numeri verificabili.</p>
+              <p className="lead">Bollette, consumi e obblighi diventano un piano unico e verificabile. Partiamo dai dati, scriviamo il perimetro, eseguiamo e verifichiamo.</p>
             </Reveal>
             <Reveal y={22} delay={0.18}>
               <div className="hero-actions">
                 <Link className="btn btn-lime" to="/contatti#prenota">Prenota un assessment gratuito</Link>
-                <Link className="btn btn-ghost-light" to="/risorse">Scarica la checklist Transizione 5.0</Link>
+                <Link className="btn btn-ghost-light" to="/risorse#demo-bolletta">Guarda la demo bollette</Link>
               </div>
               <div className="risk">
-                <span><CheckIcon /> 45 minuti, senza impegno</span>
-                <span><CheckIcon /> Founder accreditato MIMIT</span>
-                <span><CheckIcon /> Società benefit</span>
+                <span>45 minuti, senza impegno</span>
+                <span>Founder accreditato MIMIT</span>
+                <span>Società benefit</span>
               </div>
             </Reveal>
           </div>
-          <Parallax className="hero-art" distance={45}>
-            <img src="/assets/pattern.svg" alt="Rete energetica stilizzata: nodi e flussi di energia" width="900" height="600" />
-            <div className="hero-badge"><strong>Un solo piano</strong><span>energia, ESG e incentivi collegati, non tre progetti separati</span></div>
-          </Parallax>
+          <Reveal y={26} delay={0.12}><HeroSheet /></Reveal>
         </div>
       </section>
 
-      <section className="proof" aria-label="Credenziali">
+      <section className="proof" aria-label="Fatti">
         <div className="wrap">
           <Stagger className="proof-grid">
             {PROOF.map(([title, sub]) => (
               <StaggerItem key={title} className="proof-item">
-                <CheckIcon /><div><strong>{title}</strong><span>{sub}</span></div>
+                <strong>{title}</strong><span>{sub}</span>
               </StaggerItem>
             ))}
           </Stagger>
         </div>
       </section>
 
-      <section className="section">
-        <div className="wrap split">
-          <Reveal>
-            <Eyebrow>Il problema</Eyebrow>
-            <h2>Bollette, reporting e bandi non parlano tra loro. Tu paghi il prezzo.</h2>
-            <p className="lead">Le imprese che incontriamo hanno lo stesso schema: costi energetici opachi, richieste ESG dai clienti o dalle banche, scadenze degli incentivi che arrivano prima dei documenti.</p>
-            <ul className="checklist">
-              {PROBLEMS.map(([title, text]) => (
-                <li key={title}><CheckIcon /><span><strong>{title}</strong> {text}</span></li>
+      <section className="section paper">
+        <div className="wrap grid-12">
+          <div className="col-7">
+            <Reveal>
+              <p className="rule-label"><span className="n">02</span> Il problema</p>
+              <h2>Bollette, reporting e bandi non parlano tra loro.</h2>
+              <p className="lead">Il problema raramente è una sola voce di costo. È la mancanza di un perimetro comune: i consumi non diventano baseline, la baseline non orienta gli investimenti, gli investimenti non arrivano in tempo per le finestre.</p>
+            </Reveal>
+          </div>
+          <Reveal className="aside-note" y={16}><b>Nota di metodo</b>Prima il fatto, poi l'aggettivo. Ogni numero pubblico ha valore, unità, periodo, perimetro e fonte.</Reveal>
+          <div className="col-8 indent">
+            <Stagger className="steps">
+              {PROBLEMS.map(([kicker, title, text], i) => (
+                <StaggerItem key={title} className="step">
+                  <span className="micro" style={{ display: 'block', marginBottom: 14 }}>{`0${i + 1} / ${kicker}`}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </StaggerItem>
               ))}
-            </ul>
-          </Reveal>
-          <Parallax distance={55}>
-            <div className="split-media"><img src="/assets/pattern.svg" alt="" width="900" height="600" loading="lazy" /></div>
-          </Parallax>
+            </Stagger>
+          </div>
         </div>
       </section>
 
       <section className="section panel">
         <div className="wrap">
-          <Reveal className="center">
-            <Eyebrow>Cosa facciamo</Eyebrow>
-            <h2>Tre competenze, un unico piano operativo</h2>
-            <p className="lead">Non vendiamo singoli adempimenti. Colleghiamo energia, sostenibilità e innovazione perché le decisioni migliori nascono quando i dati si parlano.</p>
-          </Reveal>
-          <Stagger className="grid-3">
-            {SERVICES.map((service) => (
-              <StaggerItem key={service.title} className="card">
-                <img className="icon" src={service.icon} alt="" width="54" height="54" />
+          <div className="grid-12">
+            <div className="col-7">
+              <Reveal><p className="rule-label"><span className="n">03</span> Cosa facciamo</p><h2>Nove aree, un solo metodo di lavoro.</h2></Reveal>
+            </div>
+            <div className="col-5">
+              <Reveal><p className="lead">Non vendiamo adempimenti isolati. Ogni attività lascia un documento che serve al passaggio successivo.</p></Reveal>
+            </div>
+          </div>
+          <Stagger className="service-index" style={{ marginTop: 44 }}>
+            {HOME_SERVICES.map((service) => (
+              <Link key={service.title} to={service.to}>
+                <span className="num">{service.num}</span>
                 <h3>{service.title}</h3>
                 <p>{service.text}</p>
-                <Link className="more" to={service.to}>{service.cta} →</Link>
-              </StaggerItem>
+                <span className="go">{service.cta} →</span>
+              </Link>
             ))}
           </Stagger>
         </div>
       </section>
 
-      <section className="section dark">
+      <section className="section dark" id="metodo">
         <div className="wrap">
-          <Reveal className="center">
-            <Eyebrow light>Come si inizia</Eyebrow>
-            <h2>Dal primo confronto a un piano con i numeri</h2>
-            <p className="lead">Tre passaggi, nessuna proposta commerciale generica. Se non c&apos;è un ritorno, te lo diciamo al primo passaggio.</p>
-          </Reveal>
+          <div className="grid-12">
+            <div className="col-7">
+              <Reveal><p className="rule-label"><span className="n">04</span> Come si inizia</p><h2>Dal primo confronto a un piano con i numeri.</h2></Reveal>
+            </div>
+            <div className="col-5">
+              <Reveal><p className="lead">Tre passaggi, nessuna proposta commerciale generica. Se non c'è un ritorno, te lo diciamo al primo passaggio.</p></Reveal>
+            </div>
+          </div>
           <Stagger className="steps">
-            {STEPS.map((step) => (
+            {STEPS.map((step, i) => (
               <StaggerItem key={step.title} className="step">
+                <span className="micro" style={{ display: 'block', marginBottom: 14 }}>{`0${i + 1} / ${['Ascolto', 'Perimetro', 'Verifica'][i]}`}</span>
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
               </StaggerItem>
             ))}
           </Stagger>
-          <Reveal className="center" delay={0.1}>
-            <p style={{ marginTop: 38 }}><Link className="btn btn-lime" to="/contatti#prenota">Parti dall&apos;assessment gratuito</Link></p>
-          </Reveal>
+          <Reveal><p style={{ marginTop: 42 }}><Link className="btn btn-lime" to="/contatti#prenota">Parti dall'assessment gratuito</Link></p></Reveal>
         </div>
       </section>
 
+      <DashboardSection />
+
       <section className="section">
         <div className="wrap">
-          <Reveal className="center">
-            <Eyebrow>Punti di partenza</Eyebrow>
-            <h2>Scegli da dove vuoi cominciare</h2>
-            <p className="lead">Tre percorsi chiari, pensati per il momento in cui ti trovi. Il primo passo è sempre lo stesso: capire i numeri.</p>
-          </Reveal>
+          <div className="grid-12">
+            <div className="col-7">
+              <Reveal>
+                <p className="rule-label"><span className="n">06</span> Punti di partenza</p>
+                <h2>Scegli da dove vuoi cominciare.</h2>
+              </Reveal>
+            </div>
+            <div className="col-5">
+              <Reveal><p className="lead">Tre percorsi chiari, pensati per il momento in cui ti trovi. Il primo passo è sempre lo stesso: capire i numeri.</p></Reveal>
+            </div>
+          </div>
           <Stagger className="packages">
             {PACKAGES.map((pack) => (
               <StaggerItem key={pack.name} className={`package${pack.featured ? ' featured' : ''}`}>
@@ -144,7 +192,7 @@ export default function Home() {
                 <p className="price">{pack.price}</p>
                 <ul>
                   {pack.features.map((feature) => (
-                    <li key={feature}><CheckIcon />{feature}</li>
+                    <li key={feature}><span aria-hidden="true" style={{ color: 'var(--green)', fontFamily: 'var(--font-mono)' }}>✓</span><span>{feature}</span></li>
                   ))}
                 </ul>
                 <Link className={`btn ${pack.featured ? 'btn-primary' : 'btn-outline'}`} to={`/contatti?interesse=${pack.interest}#prenota`}>
@@ -159,31 +207,31 @@ export default function Home() {
         </div>
       </section>
 
-      <MarketSection compact />
+      <MarketSection compact id="mercato-energetico" />
 
-      <section className="section panel">
-        <div className="wrap split">
-          <Parallax distance={55}>
-            <div className="split-media"><img src="/assets/pattern.svg" alt="" width="900" height="600" loading="lazy" /></div>
-          </Parallax>
-          <Reveal>
-            <Eyebrow>Perché Numina</Eyebrow>
-            <h2>Le credenziali che contano, prima ancora delle slide</h2>
-            <p className="lead">Siamo una realtà giovane con esperienza da senior. Il nostro lavoro è rendere leggibili temi che spesso restano opachi, e trasformarli in decisioni.</p>
-            <ul className="checklist">
-              {WHY.map(([title, text]) => (
-                <li key={title}><CheckIcon /><span><strong>{title}</strong> {text}</span></li>
-              ))}
-            </ul>
-            <p style={{ marginTop: 26 }}><Link className="btn btn-outline" to="/chi-siamo">Conosci il team</Link></p>
-          </Reveal>
+      <section className="section">
+        <div className="wrap grid-12">
+          <div className="col-5">
+            <Reveal>
+              <p className="rule-label"><span className="n">07</span> Perché Numina</p>
+              <h2>Le credenziali che contano, prima delle slide.</h2>
+              <p className="lead">Siamo una realtà giovane con esperienza da senior. Il nostro lavoro è rendere leggibili temi opachi e trasformarli in decisioni.</p>
+            </Reveal>
+          </div>
+          <div className="col-6 col-end-7">
+            {WHY.map(([title, text]) => (
+              <Reveal key={title}>
+                <div className="note" style={{ marginBottom: 20 }}><strong>{title}</strong> {text}</div>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      <section className="section">
+      <section className="section panel">
         <div className="wrap">
           <Reveal className="center">
-            <Eyebrow>Domande frequenti</Eyebrow>
+            <p className="rule-label" style={{ justifyContent: 'center' }}><span className="n">08</span> Domande frequenti</p>
             <h2>Le risposte che cerchi prima di chiamarci</h2>
           </Reveal>
           <Reveal className="faq">
@@ -197,7 +245,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section panel" id="prenota">
+      <section className="section paper" id="prenota">
         <div className="wrap booking">
           <Reveal>
             <Eyebrow>Assessment iniziale</Eyebrow>

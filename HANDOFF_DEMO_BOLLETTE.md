@@ -1,3 +1,8 @@
+> **Aggiornamento 3 dicembre 2026 (migrazione direzione A / brandbook v2.0)**
+> La suite ora conta 67 test; la separazione **Rete / Oneri di sistema** è stata implementata
+> con `vociSeparate()` (quattro macro-voci + Altro) e non è più un punto "da confermare".
+> Il punto 5 che descriveva Rete+Oneri raggruppati è superato. Vedi `MIGRATION.md`.
+
 # Consegna — Servizi CACER/Tariffa Chiara + preview “Analisi bolletta”
 
 Branch: `arena/74354c66-eniminds` (base `main` @ `144783b`). Solo staging/anteprima: nessun deploy di produzione.

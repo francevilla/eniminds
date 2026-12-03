@@ -13,12 +13,13 @@ import {
 } from './bollettaCalc';
 import './bolletta-demo.css';
 
+// Palette data-viz v2 (tokens brandbook): categorie distinte, testo sempre associato.
 const COLORS = {
-  Vendita: '#0E2841',
-  Rete: '#0F9ED5',
-  'Oneri di sistema': '#548235',
-  Imposte: '#175c48',
-  Altro: '#9a6a00',
+  Vendita: '#175c48',
+  Rete: '#0f7f8c',
+  'Oneri di sistema': '#8a5e00',
+  Imposte: '#3b4f47',
+  Altro: '#6b5b95',
 };
 
 const MACRO_LABEL = {
@@ -149,7 +150,7 @@ export default function BollettaDemo() {
                           y={0}
                           width={width}
                           height={10}
-                          fill={COLORS[m.macro] || '#64746d'}
+                          fill={COLORS[m.macro] || '#5f6f67'}
                         />
                       );
                     });
@@ -158,7 +159,7 @@ export default function BollettaDemo() {
                 <ul className="bd-legend">
                   {macros.map((m) => (
                     <li key={m.macro}>
-                      <span className="bd-dot" style={{ background: COLORS[m.macro] || '#64746d' }} aria-hidden="true" />
+                      <span className="bd-dot" style={{ background: COLORS[m.macro] || '#5f6f67' }} aria-hidden="true" />
                       <span>{MACRO_LABEL[m.macro] || m.macro}</span>
                       <span className="bd-val">
                         {fmtEuro(m.eur)} · {fmtPerc((m.eur / scenario.totale) * 100)} · {fmtNumero(m.eur / consumo, 4)} €/{unita}
@@ -243,7 +244,7 @@ export default function BollettaDemo() {
 
             <div className="bd-card" style={{ marginTop: 22 }}>
               <h3>Fonti</h3>
-              <p className="bd-note" style="marginTop: 0">
+              <p className="bd-note" style={{ marginTop: 0 }}>
                 Legenda: <span className="bd-tag">[V]</span> verificato su fonte ufficiale · <span className="bd-tag">[S]</span> stimato/ricalcolato · <span className="bd-tag">[A]</span> assunto/da verificare.
                 Le quote di rete EE e QT/UG2 gas restano [A] finché non confermate sulle pagine ARERA.
               </p>
