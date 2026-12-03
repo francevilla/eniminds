@@ -34,6 +34,7 @@ src/
   components/MarketSection.jsx  # servizi di filiera (produttori, reseller, portfolio, dispacciamento, trading)
   components/RegulatorioSection.jsx  # CACER e Tariffa Chiara con fonti
   demo/                  # demo "Analisi bolletta": dati, funzioni pure, test, componente lazy
+  design/                # prompt per review OpenDesign (logo, layout, motion, dashboard)
 public/
   clone/                 # clone statico del sito originale (HTML/CSS/JS, immutato)
   assets/                # SVG del brand

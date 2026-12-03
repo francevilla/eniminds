@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Numina">
+  <rect width="48" height="48" rx="10" fill="#0c2b23"/>
+  <path d="M7 10h23v6H7zM18 32h23v6H18z" fill="#e7f2d3"/>
+  <path d="M30 16v16" fill="none" stroke="#e7f2d3" stroke-width="2.4"/>
+  <rect x="26.5" y="20.5" width="7" height="7" fill="#d8f26a"/>
+</svg>
