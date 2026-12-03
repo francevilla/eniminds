@@ -32,6 +32,8 @@ src/
   posts/                 # articoli in Markdown (frontmatter + corpo): un file = un articolo
   blog.js                # loader dei post (glob import, bozze escluse in produzione)
   components/MarketSection.jsx  # servizi di filiera (produttori, reseller, portfolio, dispacciamento, trading)
+  components/RegulatorioSection.jsx  # CACER e Tariffa Chiara con fonti
+  demo/                  # demo "Analisi bolletta": dati, funzioni pure, test, componente lazy
 public/
   clone/                 # clone statico del sito originale (HTML/CSS/JS, immutato)
   assets/                # SVG del brand
@@ -58,6 +60,18 @@ Le animazioni di scroll vivono in `src/components/motion.jsx` (Motion for React)
 Tutte rispettano `prefers-reduced-motion` e il contenuto resta visibile senza JavaScript.
 Per nuove animazioni: importa da `motion/react` e usa `useScroll`, `useTransform`,
 `useSpring`, `whileInView`.
+
+## Demo "Analisi bolletta"
+
+Componente isolato in `src/demo/`, caricato in lazy-load nella pagina Risorse
+(`#demo-bolletta`). Solo front-end: dati precaricati, nessun upload reale, nessuna chiamata a
+terzi, nessun dato personale. Etichetta **DEMO — dati di esempio** e disclaimer sempre visibili.
+
+- `bollettaData.js`: scenari A/B/C e parametri regolati del brief.
+- `bollettaCalc.js`: funzioni pure (fissa, potenza, consumi, gas, delta residenza, esiti).
+- `bollettaCalc.test.js`: test unitari (`npm test`) su calcoli, totali e assenza identificativi.
+- `BollettaDemo.jsx` + `bolletta-demo.css`: UI accessibile (tab, grafico SVG/CSS, tabella,
+  criticità, fonti, glossario, interruttore residente/non residente).
 
 ## Blog
 
