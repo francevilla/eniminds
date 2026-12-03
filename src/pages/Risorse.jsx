@@ -1,7 +1,10 @@
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { RESOURCES } from '../content';
 import { CtaBanner, PageHero } from '../components/ui';
 import { Reveal, Stagger, StaggerItem } from '../components/motion';
+
+const BollettaDemo = lazy(() => import('../demo/BollettaDemo'));
 
 export default function Risorse() {
   return (
@@ -26,6 +29,13 @@ export default function Risorse() {
           <Reveal>
             <div className="legal-note"><strong>Nota trasparenza:</strong> nella versione dimostrativa le guide si richiedono dal modulo contatti; i contenuti vengono predisposti sul tema scelto e non sono scaricabili come file.</div>
           </Reveal>
+        </div>
+      </section>
+      <section className="section" id="demo-bolletta">
+        <div className="wrap">
+          <Suspense fallback={<p className="muted">Caricamento della demo…</p>}>
+            <BollettaDemo />
+          </Suspense>
         </div>
       </section>
       <CtaBanner title="Non sai quale guida ti serve?" text="Prenota l'assessment: ti diciamo noi da quale documento partire, in base al tuo caso." />

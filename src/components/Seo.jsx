@@ -22,6 +22,11 @@ const ORG = {
     'Transizione 5.0',
     'Industria 4.0',
     'Diagnosi energetica',
+    'Diagnosi D.Lgs. 102/2014',
+    'Perizie asseverate Industria 4.0',
+    'Finanza agevolata',
+    'CACER',
+    'Tariffa Chiara',
     'Portfolio management energia',
     'Dispacciamento energia',
     'Trading energetico',
@@ -59,8 +64,8 @@ export const SEO_BY_PATH = {
     description: "Consulenza energetica, ESG e innovazione per imprese, enti e condomìni. Assessment iniziale gratuito: diagnosi, comunità energetiche, carbon management e Transizione 5.0.",
   },
   '/servizi': {
-    title: 'Servizi | Numina — energia, CER, ESG, trading e Transizione 5.0',
-    description: "Energy management, comunità energetiche, piani ESG, crediti d'imposta, mercato energetico: acquisto rinnovabili, vendita a reseller, portfolio management, dispacciamento e trading.",
+    title: 'Servizi | Numina — diagnosi, perizie 4.0, CER, CACER, finanza agevolata',
+    description: "Diagnosi energetiche ex D.Lgs. 102/2014, perizie Industria 4.0, finanza agevolata, CER/CACER, Tariffa Chiara, ESG e mercato energetico. Un unico piano operativo.",
   },
   '/metodo': {
     title: 'Il metodo | Numina — assessment, piano, verifica',

@@ -11,6 +11,9 @@ Numina è una startup innovativa e società benefit con sede a San Lazzaro di Sa
 - Sostenibilità e carbon management: analisi di materialità, inventario emissioni GHG, piani di riduzione, reporting ESG.
 - Innovazione e crediti d'imposta: pre-analisi di eleggibilità 4.0/5.0/R&S, stima del risparmio energetico, roadmap documentale, perizie asseverate.
 - Condomìni: gestione ordinaria, tabelle millesimali, regolamenti, revisioni, piani di sostenibilità e valorizzazione immobiliare.
+- Diagnosi e perizie: diagnosi energetiche, diagnosi obbligatorie ex D.Lgs. 102/2014 (grandi imprese ed energivore), perizie asseverate Industria 4.0 e supporto Audit102.
+- Finanza agevolata: bandi, crediti d'imposta, iperammortamento, Transizione 5.0, contributi PNRR e finanza sostenibile.
+- CACER e Tariffa Chiara: configurazioni di autoconsumo e condivisione (CER, gruppi, autoconsumo a distanza) e lettura della bolletta con vendita separata da rete e oneri.
 - Mercato energetico: acquisto di energia rinnovabile dai piccoli produttori, vendita di elettricità e gas al contatore per i reseller, portfolio management, dispacciamento energia e trading energetico con desk e modelli di previsione basati su intelligenza artificiale.
 
 ## Metodo
