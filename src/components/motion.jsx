@@ -39,12 +39,13 @@ export function Stagger({ children, className, step = 0.09 }) {
   );
 }
 
-export function StaggerItem({ children, className, y = 24 }) {
+export function StaggerItem({ children, className, y = 24, style }) {
   const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
+  if (reduce) return <div className={className} style={style}>{children}</div>;
   return (
     <motion.div
       className={className}
+      style={style}
       variants={{
         hidden: { opacity: 0, y },
         show: { opacity: 1, y: 0, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
@@ -55,7 +56,7 @@ export function StaggerItem({ children, className, y = 24 }) {
   );
 }
 
-// Subtle parallax for hero art / media bands.
+// Parallax mantenuto per compatibilità: nella v2 va usato solo su media reali.
 export function Parallax({ children, className, distance = 70 }) {
   const ref = useRef(null);
   const reduce = useReducedMotion();

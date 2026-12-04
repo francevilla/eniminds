@@ -14,11 +14,11 @@ export function Eyebrow({ children, light = false }) {
 }
 
 export function Logo() {
+  // Marchio Quota: riferimenti di misura e punto di lettura.
   return (
     <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-      <rect width="48" height="48" rx="12" fill="#0c2b23" />
-      <path d="M12 34V14l8 11 8-11v20" fill="none" stroke="#d8f26a" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="36" cy="15" r="3.4" fill="#d8f26a" />
+      <path d="M7 9v30M41 9v30M7 24h34" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="square" />
+      <rect x="20.5" y="20.5" width="7" height="7" fill="currentColor" />
     </svg>
   );
 }

@@ -1,8 +1,9 @@
 # NUMINA — Brandbook
 
-**Versione 1.0 · 3 dicembre 2026**
+**Versione 2.0 · 3 dicembre 2026**
 **Ambito:** identità verbale, visiva e comportamentale. Uso interno e partner.
 **Fonte di verità:** `tokens.css` / `tokens.json` per i valori tecnici; questo documento per le regole.
+**Direzione visiva:** "Il registro delle misure". Marchio: **Quota**.
 
 ---
 
@@ -195,58 +196,64 @@ evidenza, dato grezzo, incertezza, output, riscontro, audit.
 **Il rigore tecnico reso leggibile.** Superfici chiare e tipografia editoriale per i contenuti;
 verde profondo per autorevolezza; lime solo per evidenziare il punto in cui guardare.
 
-### 5.2 Logo
-File: `assets/logo.svg`. Simbolo: tre aste verticali collegate (N) e un punto lime.
-Il punto è il **dato**: l'elemento che rende la forma leggibile.
+### 5.2 Logo — Quota
+
+File: `assets/logo.svg` (chiaro) e `assets/logo-on-dark.svg` (scuro). Due riferimenti verticali e
+una linea di misura; il quadrato centrale è il **punto di lettura**. Il marchio non è una lettera,
+non è una tile, non contiene simboli energy.
 
 Regole:
-- Clear space: almeno **1× l'altezza del punto** su ogni lato.
-- Dimensione minima: 24 px digitale, 8 mm stampa. Sotto, usare solo il pittogramma.
-- Su fondo chiaro: versione standard. Su fondo scuro (`green-deep`): stessa versione,
-  il rettangolo scuro si fonde con lo sfondo e le aste chiare restano leggibili.
-- Non stirare, non ruotare, non cambiare i colori, non aggiungere ombre o contorni,
-  non ricreare il logo con un font.
-- Co-branding: separare con una linea `--line` o spazio doppio; mai fondere i marchi.
+- Clear space: almeno **0,5× il lato del segno** su ogni lato.
+- Segno: minimo **24 px** digitale, **8 mm** stampa. Lockup: minimo **120 px** digitale, 30 mm stampa.
+- Su fondo chiaro: segno in `ink`/`green`; il quadrato segue il segno. **Il lime non ha contrasto sufficiente**.
+- Su fondo scuro (`green-deep`): segno `#e7f2d3` e quadrato `lime`.
+- Non stirare, ruotare, aggiungere ombre/gradienti, rimettere il segno in una tile o ricreare il wordmark con un font.
+- Co-branding: separare con linea `--line` o spazio doppio; mai fondere i marchi.
+- Il quadrato non è un pattern: non ripeterlo come decorazione.
 
 ### 5.3 Colore
 
 | Token | Hex | Uso | Vietato |
 |---|---|---|---|
-| `green-deep` | `#0c2b23` | Hero, footer, superfici scure, testo su chiaro | Testo piccolo su `green` |
-| `green` | `#175c48` | CTA primarie, link, icone, accenti | Sfondo di testo `green-deep` |
-| `lime` | `#d8f26a` | CTA su scuro, highlight, il "dato" | Testo o sfondi ampi su chiaro |
-| `lime-soft` | `#e7f2d3` | Hover, chip, fondi tenui | Testo |
-| `ink` | `#10231d` | Testo primario | — |
-| `ink-2` | `#3b4f47` | Testo lungo secondario | — |
-| `muted` | `#64746d` | Meta, didascalie su bianco/canvas | Testo corrente su `panel` |
-| `canvas` | `#f7f5ee` | Sfondo pagina | — |
-| `panel` | `#eef0e6` | Sezioni alternate | — |
-| `line` | `#dcded2` | Bordi | Testo |
+| `green-deep` | `#0c2b23` | Hero, footer, superfici scure | Testo `green` |
+| `green` | `#175c48` | CTA, link, icone, serie Vendita | Testo piccolo su scuro |
+| `lime` | `#d8f26a` | Solo su scuro o come punto di attenzione | Testo o superfici ampie su chiaro |
+| `ink` | `#14231d` | Testo primario | — |
+| `ink-2` | `#3c4d45` | Testo lungo secondario | — |
+| `muted` | `#5f6f67` | Meta, didascalie; AA anche su `panel` | Testo su `green-deep` |
+| `canvas` | `#f6f3ea` | Sfondo pagina | — |
+| `paper` | `#fffef9` | Tavole, card, superfici di lettura | — |
+| `panel` | `#ecefe4` | Sezioni alternate | — |
+| `line` | `#d7dbce` | Bordi, reticoli, divisori | Testo |
+| `on-dark` | `#e6efe9` | Testo su superfici scure | Testo su chiaro |
+| `on-dark-2` | `#bfd2c8` | Testo secondario su scuro | Testo su chiaro |
+| `on-dark-muted` | `#9db8aa` | Metadati su scuro (AA) | Testo su chiaro |
 
-**Proporzione:** 70% canvas/panel, 20% ink/ink-2, 8% green, 2% lime. Il lime è un accento:
+**Proporzione:** 70% canvas/paper/panel, 20% ink/ink-2, 8% green, 2% lime. Il lime è un punto:
 se occupa più del 5% della pagina, è troppo.
 
-**Dati:** usare `ok`, `warn`, `error` solo per stati reali. Non usare verde/rosso come
-decorazione. Nei grafici affiancare sempre etichetta e valore.
+**Dati:** serie `data-1`…`data-5` distinte dagli stati. Stati `ok`, `warn`, `error` solo per stati
+reali, sempre con testo o icona. Mai verde/rosso come decorazione.
 
 ### 5.4 Tipografia
 
-- **Display (Georgia):** titoli, numeri chiave, citazioni. Pesi 400–500. Mai tutto maiuscolo
-  nei titoli lunghi; mai corsivo decorativo.
-- **Body (system sans):** testo, UI, form. 16–17 px, interlinea 1.65.
-- **Mono:** dati, codici, nomi di file, formule. Non per paragrafi.
+- **Display:** Iowan Old Style, Palatino Linotype, Book Antiqua, Georgia. Peso 400. Titoli, numeri, citazioni.
+- **Body:** system sans, 16–17 px, interlinea 1.65. Testo, UI, form.
+- **Mono:** dati, unità, perimetri, formule, file, stati. Non per paragrafi.
 
-Scala: 12 / 13 / 16 / 17 / 20 / 22 / clamp 28–42 / clamp 38–64.
+Scala: 11 / 12 / 13 / 16 / 17 / 20 / 24 / clamp 30–50 / clamp 40–76.
 Un solo H1 per pagina. Gerarchia senza salti. Lunghezza riga 60–76 caratteri.
 
 ### 5.5 Griglia, spazio, forma
 
-- Max width 1160 px, padding laterale 24 px, colonna di lettura 760 px.
-- Scala spaziale 4 px; sezioni 88 px desktop, 62 px mobile.
-- Raggi: 9 px (controlli), 14 px (card), 22 px (banner), pill (CTA).
-- Bordi 1 px `--line`; ombre solo per elevazione reale (card in primo piano, hero).
-- Fotografia: preferire impianti, strumentazione, schemi, dati. Evitare strette di mano,
-  sorrisi stock, lampadine, pianeti nelle mani. Trattamento colore naturale, mai filtri lime.
+- Griglia **12 colonne**, max width **1240 px**, gutter fluido `clamp(20px, 4vw, 56px)`.
+- Asimmetria controllata: note a margine, colonne di lettura e tavole. Niente sequenze meccaniche
+  "titolo centrato + tre card uguali".
+- Scala spaziale 4 px; sezioni 88–118 px desktop, 62–88 px mobile.
+- Raggi: **0/3 px**. Lo spigolo è parte del linguaggio tecnico.
+- Bordi 1 px `--line`; ombre solo per elevazione reale (schede hero, tavole in primo piano).
+- Fotografia: impianti, strumentazione, schemi e dati. Evitare strette di mano, sorrisi stock,
+  lampadine, pianeti, illustrazioni 3D e personaggi generici.
 
 ### 5.6 Iconografia e illustrazione
 
@@ -255,14 +262,18 @@ Un solo H1 per pagina. Gerarchia senza salti. Lunghezza riga 60–76 caratteri.
 - Pattern `assets/pattern.svg`: reti e nodi. Rappresenta la filiera e i flussi, non "magia".
 - Grafici: assi etichettati, unità, fonte, periodo. Niente 3D, niente infografiche senza dati.
 
-### 5.7 Movimento
+### 5.7 Movimento e data-viz
 
-- Curva `--ease-out`; durate 150 / 350 / 600 ms.
-- Il movimento spiega gerarchia (ingresso scaglionato) o continuità (transizione pagina).
-  Non decora.
-- `prefers-reduced-motion`: il contenuto resta visibile e statico.
-- Vietato: parallax che rende il testo illeggibile, autoplay audio, loop infiniti, contatori
-  che simulano dati reali.
+- Curva `--ease-out`; durate 150 / 350 / 600 ms. Grafici: 900–1400 ms, una sola volta all'ingresso.
+- Il movimento spiega gerarchia o continuità: reveal scaglionati, baseline che si disegna,
+  scostamento che appare, transizione di stato. Non decora.
+- Vietati: parallax decorativo, autoplay audio, loop infiniti, contatori che simulano dati reali.
+- `prefers-reduced-motion`: contenuto visibile e statico.
+- Grafici: SVG inline/vanilla, assi etichettati, unità, periodo, perimetro, fonte o "dato di esempio".
+  Niente 3D, niente librerie pesanti, nessuna informazione affidata al solo hover.
+- Dashboard: titolo, sottotitolo, tag **"Simulazione"**, corpo, legenda con valori, footer con
+  unità/periodo/fonte, alternativa testuale o tabella.
+- Stati OK/attenzione/scostamento: sempre colore + testo/icona.
 
 ---
 
@@ -282,7 +293,10 @@ Un solo H1 per pagina. Gerarchia senza salti. Lunghezza riga 60–76 caratteri.
 
 ## 7. Applicazioni
 
-Esempi pronti in `examples/`:
+Esempi pronti in `examples/`. Le dashboard del sito sono componenti isolati con dati dimostrativi
+etichettati; il brief della demo bollette resta il riferimento per dati, formule e vincoli.
+
+File aggiuntivi:
 
 - `email-signature.html` — firma email con dati essenziali e nessun claim.
 - `slide-title.html` — slide titolo 16:9 con griglia e tipografia.
@@ -294,10 +308,12 @@ Checklist per ogni nuovo materiale:
 - [ ] Un solo messaggio principale; il lettore sa cosa fare dopo.
 - [ ] Nessuna parola vietata; ogni numero ha fonte/unità/periodo/perimetro.
 - [ ] Claim ambientali/finanziari/legali revisionati.
-- [ ] Logo con clear space, colori token, contrasto AA.
+- [ ] Logo Quota con clear space, colori token, contrasto AA.
 - [ ] Un H1, gerarchia titoli ordinata, link descrittivi.
 - [ ] Nessuna testimonianza/logo/premio senza autorizzazione.
-- [ ] Versione mobile e reduced motion verificate.
+- [ ] Mobile e reduced motion verificati.
+- [ ] Nessuna sequenza meccanica di sezioni centrate e card identiche.
+- [ ] Dashboard con etichetta simulazione, unità, periodo e alternativa testuale.
 
 ---
 
@@ -318,11 +334,16 @@ Checklist per ogni nuovo materiale:
 brandbook/
 ├── BRANDBOOK.md          # questo documento
 ├── index.html            # versione consultabile (stampa in PDF dal browser)
-├── tokens.css            # design tokens + tabella contrasti
-├── tokens.json           # token per tool/design system
-├── assets/               # logo, pattern, icone
+├── tokens.css            # design tokens v2 + tabella contrasti
+├── tokens.json           # token per tool/design system + changelog
+├── assets/               # logo Quota (chiaro/scuro), pattern, icone
 └── examples/             # firme, slide, report, one-pager
 ```
+
+**Nota di migrazione v2:** il vecchio logo (tile con N e punto) è sostituito da Quota. I token
+`card` e i raggi 9/14/22 px restano come alias di compatibilità negli esempi, ma i nuovi materiali
+usano `paper` e raggi 0/3 px. I file in `design/fase-a`, `design/fase-b`, `design/fase-c`
+documentano audit, alternative e prototipo della direzione A.
 
 **Nota di onestà:** il nome "Numina", il dominio e i contatti sono dimostrativi. Prima dell'uso
 pubblico: verifica marchio/dominio, dati societari, autorizzazioni e claim.

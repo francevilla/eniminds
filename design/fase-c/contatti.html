@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contatti | Numina</title>
+<meta name="description" content="Prenota un assessment iniziale di 45 minuti.">
+<link rel="icon" href="assets/quota.svg">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<div class="reading-progress" aria-hidden="true" style="position:fixed;inset:0 0 auto 0;height:3px;background:var(--lime);transform-origin:0 50%;transform:scaleX(0);z-index:100"></div>
+<a class="skip" href="#main">Vai al contenuto</a>
+<div class="topline"><div class="wrap"><span><strong>Assessment 2026</strong> · energia, diagnosi, CER e finanza agevolata</span><span>San Lazzaro di Savena (BO) · online in tutta Italia</span></div></div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Numina, home">
+      <img src="assets/quota.svg" alt="">
+      <span><span class="word">numina</span><small>energia · esg · innovazione</small></span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Navigazione principale">
+      <a href="index.html">Home</a>
+      <a href="servizi.html">Servizi</a>
+      <a href="index.html#metodo">Metodo</a>
+      <a href="index.html#chi">Chi siamo</a>
+      <a href="risorse.html">Risorse</a>
+      <a href="index.html#blog">Blog</a>
+      <a href="contatti.html" aria-current="page">Contatti</a>
+      <a class="btn btn-solid btn-sm" href="contatti.html">Prenota un assessment</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <p class="rule-label"><span class="n">00</span> Numina</p>
+      <h1>Contatti</h1>
+      <p class="lead">Parti da una conversazione di 45 minuti. Ti rispondiamo entro un giorno lavorativo, con una domanda utile o con una data.</p>
+    </div>
+    <aside class="sheet reveal in">
+      <div class="sheet-head"><span>Registro di lavoro</span><span class="sim">Metodo</span></div>
+      <div class="sheet-body">
+        <p class="sheet-title">Perimetro → misura → verifica</p>
+        <p class="sheet-sub">Output documentali, non attività vaghe</p>
+        <div class="metric"><span>Assessment</span><b>45 min</b></div>
+        <div class="metric"><span>Piano</span><b>perimetro scritto</b></div>
+        <div class="metric"><span>Verifica</span><b>baseline e scadenze</b></div>
+        <div class="sheet-foot"><span>Nessun claim senza fonte</span><span>v. 2026</span></div>
+      </div>
+    </aside>
+  </div>
+</section>
+<section class="section paper"><div class="wrap grid-12">
+  <div class="col-5 reveal"><p class="rule-label"><span class="n">01</span> Cosa succede dopo</p><h2>Tre passaggi, nessun call center.</h2>
+    <div class="note"><strong>1. Leggiamo la tua richiesta</strong><br>La legge un consulente, non un filtro commerciale. Se serve un dettaglio, ti scriviamo.</div>
+    <div class="note" style="margin-top:18px"><strong>2. Confermiamo data e documenti</strong><br>Entro un giorno lavorativo: data, ora e lista minima di documenti utili.</div>
+    <div class="note" style="margin-top:18px"><strong>3. Assessment e restituzione</strong><br>45 minuti e una sintesi scritta con la priorità emersa. Il resto è una tua scelta.</div>
+    <p class="micro" style="margin-top:26px">Email · info@numina.energy<br>San Lazzaro di Savena (BO) · online in tutta Italia</p>
+  </div>
+  <div class="col-6 reveal" style="grid-column:7 / span 6">
+    <form class="form" onsubmit="event.preventDefault();document.getElementById('form-status').hidden=false;">
+      <p class="rule-label"><span class="n">Richiesta</span> Assessment iniziale</p>
+      <div class="form-row"><div class="field"><label for="nome">Nome e cognome *</label><input id="nome" name="nome" required autocomplete="name"></div><div class="field"><label for="azienda">Organizzazione</label><input id="azienda" name="azienda" autocomplete="organization"></div></div>
+      <div class="form-row"><div class="field"><label for="email">Email di lavoro *</label><input id="email" name="email" type="email" required autocomplete="email"></div><div class="field"><label for="telefono">Telefono *</label><input id="telefono" name="telefono" type="tel" required autocomplete="tel"></div></div>
+      <div class="form-row"><div class="field"><label for="interesse">Tema principale *</label><select id="interesse" name="interesse" required><option value="">Seleziona…</option><option>Energy management</option><option>Diagnosi / perizia 4.0</option><option>CER / CACER</option><option>Finanza agevolata</option><option>ESG / carbon</option><option>Altro</option></select></div><div class="field"><label for="slot">Fascia preferita</label><select id="slot" name="slot"><option>Indifferente</option><option>Martedì mattina</option><option>Giovedì pomeriggio</option><option>Venerdì mattina</option></select></div></div>
+      <div class="field"><label for="msg">Contesto in due righe</label><textarea id="msg" name="messaggio" placeholder="Es. due stabilimenti, bollette gas in aumento, cliente che chiede report ESG."></textarea></div>
+      <label style="display:flex;gap:10px;font-size:13px;margin:14px 0"><input type="checkbox" required style="width:17px;height:17px;margin-top:4px"><span>Ho letto l'informativa privacy e acconsento a essere ricontattato. *</span></label>
+      <button class="btn btn-solid" type="submit" style="width:100%">Richiedi l'assessment</button>
+      <p class="form-note" id="form-status" role="status" hidden>Richiesta registrata. Nella versione demo i dati non lasciano il browser.</p>
+      <p class="form-note">Versione demo: nessun dato viene trasmesso o salvato.</p>
+    </form>
+  </div>
+</div></section></main>
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><div class="foot-brand">numina</div><p>Consulenza energetica, ESG e innovazione per imprese, enti e condomìni. Startup innovativa e società benefit.</p><p>San Lazzaro di Savena (BO)<br><a href="mailto:info@numina.energy">info@numina.energy</a></p></div>
+      <div><h3>Servizi</h3><ul><li><a href="servizi.html#energia">Energy management</a></li><li><a href="servizi.html#cer">Comunità energetiche</a></li><li><a href="servizi.html#esg">Sostenibilità e carbon</a></li><li><a href="servizi.html#incentivi">Transizione 5.0 e R&amp;S</a></li><li><a href="servizi.html#diagnosi">Diagnosi e perizie</a></li><li><a href="servizi.html#finanza-agevolata">Finanza agevolata</a></li></ul></div>
+      <div><h3>Esplora</h3><ul><li><a href="index.html#metodo">Metodo</a></li><li><a href="index.html#chi">Chi siamo</a></li><li><a href="risorse.html">Risorse e guide</a></li><li><a href="index.html#blog">Blog</a></li><li><a href="contatti.html">Contatti</a></li></ul></div>
+      <div><h3>Nota</h3><p>Prototipo grafico Fase C. Nessun dato viene trasmesso o salvato. Le dashboard sono simulazioni con dati dimostrativi.</p></div>
+    </div>
+    <div class="copyright"><span>© 2026 Numina S.r.l. · Progetto dimostrativo</span><span>Direzione A · Il registro delle misure</span></div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="t" color="#0c2b23">
+  <title id="t">Numina — registro</title>
+  <path d="M8 20V8h12M40 28v12H28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"/>
+  <rect x="20.5" y="20.5" width="7" height="7" fill="currentColor"/>
+</svg>
