@@ -50,8 +50,8 @@ export default function LeadForm() {
           <input id="email" name="email" type="email" autoComplete="email" required />
         </div>
         <div className="field">
-          <label htmlFor="telefono">Telefono <span className="req">*</span></label>
-          <input id="telefono" name="telefono" type="tel" autoComplete="tel" required />
+          <label htmlFor="telefono">Telefono</label>
+          <input id="telefono" name="telefono" type="tel" autoComplete="tel" />
         </div>
       </div>
       <div className="form-row">
@@ -83,7 +83,7 @@ export default function LeadForm() {
         <input type="checkbox" required />
         <span>Ho letto l&apos;informativa privacy e acconsento a essere ricontattato per questa richiesta. <span className="req">*</span></span>
       </label>
-      <button className="btn btn-primary" type="submit">Richiedi l&apos;assessment</button>
+      <button className="btn btn-primary" type="submit">Richiedi l&apos;assessment gratuito</button>
       {status && (
         <p className="form-status show" role="status" aria-live="polite" tabIndex={-1}>
           <strong>Grazie{status.name ? ` ${status.name}` : ''}.</strong> Richiesta registrata

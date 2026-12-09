@@ -45,6 +45,7 @@ export default function Metodo() {
 
       <section className="section">
         <div className="wrap">
+          <h2 className="sr-only">Le quattro fasi del metodo</h2>
           <Stagger className="steps">
             {METHOD.map(([title, text], i) => (
               <StaggerItem key={title} className="step">

@@ -37,7 +37,7 @@ export default function MarketSection({ compact = false, id }) {
         </Stagger>
         {compact && (
           <Reveal>
-            <p style={{ marginTop: 36 }}><Link className="btn btn-lime" to="/servizi#mercato-energetico">Tutti i servizi di filiera</Link></p>
+            <p style={{ marginTop: 36 }}><Link className="btn btn-lime" to="/servizi#mercato-energetico">Scopri tutti i servizi di filiera</Link></p>
           </Reveal>
         )}
       </div>

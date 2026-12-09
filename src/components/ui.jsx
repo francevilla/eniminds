@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { CTA } from '../content';
 
 export function CheckIcon() {
   return (
@@ -46,8 +47,8 @@ export function CtaBanner({
             <p>{text}</p>
           </div>
           <div className="actions">
-            <Link className="btn btn-lime" to="/contatti#prenota">Prenota l&apos;assessment gratuito</Link>
-            <Link className="btn btn-ghost-light" to="/risorse">Scarica prima una guida</Link>
+            <Link className="btn btn-lime" to="/contatti#prenota">{CTA.assessment}</Link>
+            <Link className="btn btn-ghost-light" to="/risorse">{CTA.guides}</Link>
             <p className="micro">45 minuti · online o a Bologna · nessun impegno</p>
           </div>
         </div>

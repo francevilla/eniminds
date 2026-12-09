@@ -10,6 +10,13 @@ export const COMPANY = {
   tagline: 'Energia sotto controllo. Crescita che si dimostra.',
 };
 
+// CTA condivisi: un solo invito primario, ripetuto senza varianti.
+export const CTA = {
+  assessment: "Prenota l'assessment gratuito",
+  assessmentShort: "Prenota l'assessment",
+  guides: 'Consulta le guide operative',
+};
+
 export const NAV = [
   { to: '/', label: 'Home' },
   { to: '/servizi', label: 'Servizi' },
@@ -26,56 +33,56 @@ export const SERVICES = [
     title: 'Energia',
     text: 'Tutoraggio energetico, diagnosi, verifica contrattuale e conciliazioni ARERA: sappiamo dove finiscono i tuoi euro e come recuperarli.',
     to: '/servizi#energia',
-    cta: 'Energy management',
+    cta: 'Analizza i costi energetici',
   },
   {
     icon: '/assets/icon-esg.svg',
     title: 'Sostenibilità e carbon',
     text: 'Piani ESG e carbon management che partono dai consumi reali: emissioni misurate, obiettivi di riduzione, reporting difendibile.',
     to: '/servizi#esg',
-    cta: 'Piani ESG e carbon',
+    cta: 'Struttura il piano ESG',
   },
   {
     icon: '/assets/icon-innovazione.svg',
     title: 'Innovazione e incentivi',
     text: "Piani 4.0, Transizione 5.0 e R&S con pre-analisi di eleggibilità e perizie asseverate, prima delle scadenze.",
     to: '/servizi#incentivi',
-    cta: "Crediti d'imposta",
+    cta: 'Verifica gli incentivi 5.0',
   },
   {
     icon: '/assets/icon-cer.svg',
     title: 'Comunità energetiche',
     text: 'Dalla fattibilità alla costituzione e gestione di CER e gruppi di autoconsumo, integrate con il piano energetico.',
     to: '/servizi#cer',
-    cta: 'Comunità energetiche',
+    cta: 'Valuta la tua CER',
   },
   {
     icon: '/assets/icon-assessment.svg',
     title: 'Assessment iniziale',
     text: "Il punto di partenza: 45 minuti per capire dove sei, cosa vale la pena fare e in che ordine. Gratis e senza impegno.",
     to: '/metodo',
-    cta: 'Come funziona',
+    cta: 'Scopri il metodo',
   },
   {
     icon: '/assets/icon-assessment.svg',
     title: 'Diagnosi e perizie',
     text: "Diagnosi energetiche, diagnosi obbligatorie ex D.Lgs. 102/2014 e perizie asseverate Industria 4.0: requisiti, misure e documenti che reggono i controlli.",
     to: '/servizi#diagnosi',
-    cta: 'Diagnosi e perizie',
+    cta: 'Verifica gli obblighi',
   },
   {
     icon: '/assets/icon-portfolio.svg',
     title: 'Finanza agevolata',
     text: "Bandi, crediti d'imposta, contributi e strumenti agevolati: verifichiamo requisiti e scadenze prima di costruire il piano.",
     to: '/servizi#finanza-agevolata',
-    cta: 'Finanza agevolata',
+    cta: 'Trova i bandi adatti',
   },
   {
     icon: '/assets/icon-esg.svg',
     title: 'Condomìni e immobili',
     text: "Gestione ordinaria e piani di sostenibilità che aumentano il valore dell'immobile, anche in affiancamento all'amministratore.",
     to: '/servizi#condomini',
-    cta: 'Servizi residenziali',
+    cta: 'Valorizza il condominio',
   },
 ];
 
@@ -100,7 +107,7 @@ export const PACKAGES = [
     who: 'Per imprese che vogliono capire dove vanno i costi',
     price: 'Assessment iniziale gratuito',
     interest: 'assessment',
-    cta: 'Prenota il check-up',
+    cta: 'Prenota il check-up gratuito',
     features: [
       'Lettura di bollette e contratti',
       'Mappa dei consumi e delle anomalie',
@@ -113,7 +120,7 @@ export const PACKAGES = [
     who: 'Per imprese con investimenti in efficienza ed energia',
     price: 'Pre-analisi di eleggibilità',
     interest: 'incentivi',
-    cta: "Verifica l'eleggibilità",
+    cta: "Verifica l'eleggibilità 5.0",
     featured: true,
     features: [
       'Verifica requisiti 4.0 / 5.0 / R&S',
@@ -190,7 +197,7 @@ export const SERVICE_SECTIONS = [
       'Monitoraggio dei risultati con report periodici',
     ],
     interest: 'assessment',
-    cta: 'Prenota il check-up energetico',
+    cta: 'Prenota il check-up gratuito',
   },
   {
     id: 'cer',
@@ -205,7 +212,7 @@ export const SERVICE_SECTIONS = [
       'Lettura bolletta in ottica Tariffa Chiara: vendita, rete, oneri e imposte separati',
     ],
     interest: 'cer',
-    cta: 'Valuta la fattibilità',
+    cta: 'Valuta la tua CER',
   },
   {
     id: 'esg',
@@ -220,7 +227,7 @@ export const SERVICE_SECTIONS = [
       'Documento di sostenibilità pronto per gli stakeholder',
     ],
     interest: 'esg',
-    cta: 'Parla del piano ESG',
+    cta: 'Struttura il piano ESG',
   },
   {
     id: 'incentivi',
@@ -235,7 +242,7 @@ export const SERVICE_SECTIONS = [
       'Piani di innovazione collegati a CER ed ESG',
     ],
     interest: 'incentivi',
-    cta: "Verifica l'eleggibilità",
+    cta: "Verifica l'eleggibilità 5.0",
   },
   {
     id: 'condomini',
@@ -250,7 +257,7 @@ export const SERVICE_SECTIONS = [
       "Affiancamento agli amministratori che vogliono innovare",
     ],
     interest: 'condominio',
-    cta: 'Parla del tuo condominio',
+    cta: 'Valorizza il condominio',
   },
   {
     id: 'diagnosi',
@@ -265,7 +272,7 @@ export const SERVICE_SECTIONS = [
       'Perizie asseverate Industria 4.0 con analisi tecnica e prova di interconnessione',
     ],
     interest: 'diagnosi',
-    cta: 'Verifica obblighi e perimetro',
+    cta: 'Verifica gli obblighi 102/2014',
   },
   {
     id: 'finanza-agevolata',
@@ -280,7 +287,7 @@ export const SERVICE_SECTIONS = [
       'Business plan, documentazione e monitoraggio degli adempimenti',
     ],
     interest: 'finanza',
-    cta: 'Valuta le agevolazioni',
+    cta: 'Trova le agevolazioni adatte',
   },
 ];
 
@@ -290,70 +297,70 @@ export const RESOURCES = [
     title: 'Checklist Transizione 5.0',
     text: "I sette documenti da raccogliere prima di una pre-analisi di eleggibilità, e gli errori che fanno perdere tempo.",
     interest: 'incentivi',
-    cta: 'Richiedi la checklist',
+    cta: 'Richiedi la checklist 5.0',
   },
   {
     icon: '/assets/icon-energia.svg',
     title: 'Leggere una bolletta',
     text: 'Le voci che contano davvero, come individuare anomalie e cosa chiedere al fornitore prima di rinegoziare.',
     interest: 'assessment',
-    cta: 'Richiedi la guida',
+    cta: 'Richiedi la guida bolletta',
   },
   {
     icon: '/assets/icon-cer.svg',
     title: 'CER: test di fattibilità',
     text: 'Dieci domande per capire se una comunità energetica ha senso nel tuo perimetro, prima di uno studio completo.',
     interest: 'cer',
-    cta: 'Richiedi il test',
+    cta: 'Fai il test di fattibilità',
   },
   {
     icon: '/assets/icon-esg.svg',
     title: 'Piano ESG minimo',
     text: "Da dove partire quando un cliente o una banca chiede un report: perimetro, baseline, tre obiettivi credibili.",
     interest: 'esg',
-    cta: 'Richiedi la guida',
+    cta: 'Richiedi il piano ESG',
   },
   {
     icon: '/assets/icon-assessment.svg',
     title: 'Diagnosi: cosa aspettarsi',
     text: "Cosa deve contenere una diagnosi energetica utile, e quali segnali indicano un documento fatto solo per l'archivio.",
     interest: 'assessment',
-    cta: 'Richiedi la guida',
+    cta: 'Richiedi la guida diagnosi',
   },
   {
     icon: '/assets/icon-esg.svg',
     title: 'Condominio sostenibile',
     text: "Le azioni che aumentano davvero il valore dell'immobile, in che ordine farle e come coinvolgere i condomini.",
     interest: 'condominio',
-    cta: 'Richiedi la guida',
+    cta: 'Richiedi la guida condominio',
   },
   {
     icon: '/assets/icon-assessment.svg',
     title: 'Obbligo diagnosi 102/2014',
     text: "Chi è obbligato, esenzioni, scadenze e documenti: la checklist per capire se la tua impresa deve trasmettere la diagnosi a ENEA.",
     interest: 'diagnosi',
-    cta: 'Richiedi la checklist',
+    cta: "Verifica l'obbligo 102/2014",
   },
   {
     icon: '/assets/icon-innovazione.svg',
     title: 'Perizia Industria 4.0',
     text: "Cosa deve dimostrare una perizia asseverata: caratteristiche dei beni, interconnessione e documentazione per non perdere il beneficio.",
     interest: 'diagnosi',
-    cta: 'Richiedi la guida',
+    cta: 'Richiedi la guida perizia',
   },
   {
     icon: '/assets/icon-portfolio.svg',
     title: 'Mappa della finanza agevolata',
     text: "Bandi, crediti d'imposta e contributi per energia e innovazione: come leggere requisiti, intensità e scadenze senza promesse.",
     interest: 'finanza',
-    cta: 'Richiedi la mappa',
+    cta: 'Richiedi la mappa bandi',
   },
   {
     icon: '/assets/icon-cer.svg',
     title: 'CACER e Tariffa Chiara',
     text: "Le configurazioni di autoconsumo e la nuova struttura della bolletta: come usarle per verificare i costi e valorizzare l'energia condivisa.",
     interest: 'cer',
-    cta: 'Richiedi la guida',
+    cta: 'Richiedi la guida CACER',
   },
 ];
 
@@ -393,35 +400,35 @@ export const MARKET_SERVICES = [
     title: 'Ai produttori',
     text: "Acquistiamo energia rinnovabile dai piccoli produttori con condizioni chiare e pianificazione su misura: valorizziamo l'energia immessa senza che tu debba costruirti un accesso al mercato.",
     to: '/contatti?interesse=mercato#prenota',
-    cta: 'Parla con il desk',
+    cta: 'Valuta la cessione di energia',
   },
   {
     icon: '/assets/icon-reseller.svg',
     title: 'Ai reseller',
     text: 'Vendiamo energia elettrica e gas al contatore dei clienti finali, dove i reseller acquistano per rivendere: supply affidabile, condizioni competitive e un partner per crescere.',
     to: '/contatti?interesse=mercato#prenota',
-    cta: 'Diventa partner',
+    cta: 'Diventa partner di fornitura',
   },
   {
     icon: '/assets/icon-portfolio.svg',
     title: 'Portfolio management',
     text: "Gestiamo il portafoglio energetico con esperienza di settore, sistemi informativi, desk di trading e previsioni basate su modelli di intelligenza artificiale sviluppati internamente: niente trading desk interno da mantenere.",
     to: '/contatti?interesse=mercato#prenota',
-    cta: 'Scopri il servizio',
+    cta: 'Parla del tuo portafoglio',
   },
   {
     icon: '/assets/icon-dispacciamento.svg',
     title: 'Dispacciamento energia',
     text: "Gestiamo la supply chain di approvvigionamento e produzione con precisione: per chi non vuole strutturarsi su questa parte della filiera offriamo accesso competitivo al mercato e affidabilità nel tempo.",
     to: '/contatti?interesse=mercato#prenota',
-    cta: 'Richiedi condizioni',
+    cta: 'Richiedi condizioni di dispacciamento',
   },
   {
     icon: '/assets/icon-trading.svg',
     title: 'Trading energetico',
     text: "Mettiamo il nostro desk al servizio di partner e investitori: strategie per massimizzare il valore dell'energia e gestire i rischi operativi e di mercato, con reporting trasparente.",
     to: '/contatti?interesse=mercato#prenota',
-    cta: 'Parla con il desk',
+    cta: 'Parla con il desk trading',
   },
 ];
 

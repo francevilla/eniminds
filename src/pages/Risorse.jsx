@@ -36,7 +36,7 @@ export default function Risorse() {
 
       <section className="section paper">
         <div className="wrap">
-          <Reveal><p className="rule-label"><span className="n">Archivio</span> Guide e checklist</p></Reveal>
+          <Reveal><h2 className="rule-label"><span className="n">Archivio</span> Guide e checklist</h2></Reveal>
           <Stagger className="service-index">
             {RESOURCES.map((resource, i) => (
               <StaggerItem key={resource.title} className="resource-cell">

@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
-import { FAQS, PACKAGES, STEPS } from '../content';
+import { CTA, FAQS, PACKAGES, STEPS } from '../content';
 import { CtaBanner, Eyebrow } from '../components/ui';
 import LeadForm, { ContactAside } from '../components/LeadForm';
 import { Reveal, Stagger, StaggerItem } from '../components/motion';
 import DashboardSection from '../components/Dashboard';
 import MarketSection from '../components/MarketSection';
+import { FAQSchema } from '../components/Seo';
 
 const PROBLEMS = [
   ['Costi', 'Costi che non si spiegano.', 'Fatture e contratti senza una lettura tecnica: si paga senza sapere dove si perde margine.'],
@@ -27,15 +28,15 @@ const WHY = [
 ];
 
 const HOME_SERVICES = [
-  { num: '01', title: 'Energia', text: 'Tutoraggio, diagnosi, verifica contrattuale e conciliazioni ARERA.', to: '/servizi#energia', cta: 'Energy management' },
-  { num: '02', title: 'Sostenibilità e carbon', text: 'Piani ESG e carbon management dai consumi reali.', to: '/servizi#esg', cta: 'Piani ESG e carbon' },
-  { num: '03', title: 'Innovazione e incentivi', text: '4.0, Transizione 5.0 e R&S: prima i requisiti, poi le perizie.', to: '/servizi#incentivi', cta: "Crediti d'imposta" },
-  { num: '04', title: 'Comunità energetiche', text: 'CER, gruppi di autoconsumo e autoconsumo a distanza.', to: '/servizi#cer', cta: 'Comunità energetiche' },
-  { num: '05', title: 'Diagnosi e perizie', text: 'D.Lgs. 102/2014 e perizie asseverate 4.0.', to: '/servizi#diagnosi', cta: 'Diagnosi e perizie' },
-  { num: '06', title: 'Finanza agevolata', text: "Bandi, crediti d'imposta e contributi: requisiti prima delle scadenze.", to: '/servizi#finanza-agevolata', cta: 'Finanza agevolata' },
-  { num: '07', title: 'Condomìni e immobili', text: "Gestione ordinaria e valore sostenibile dell'immobile.", to: '/servizi#condomini', cta: 'Servizi residenziali' },
-  { num: '08', title: 'Assessment iniziale', text: '45 minuti per capire da dove partire. Gratis e senza impegno.', to: '/metodo', cta: 'Come funziona' },
-  { num: '09', title: 'Mercato energetico', text: 'Produttori, reseller, portfolio, dispacciamento e trading.', to: '/servizi#mercato-energetico', cta: 'Servizi di filiera' },
+  { num: '01', title: 'Energia', text: 'Tutoraggio, diagnosi, verifica contrattuale e conciliazioni ARERA.', to: '/servizi#energia', cta: 'Analizza i costi energetici' },
+  { num: '02', title: 'Sostenibilità e carbon', text: 'Piani ESG e carbon management dai consumi reali.', to: '/servizi#esg', cta: 'Struttura il piano ESG' },
+  { num: '03', title: 'Innovazione e incentivi', text: '4.0, Transizione 5.0 e R&S: prima i requisiti, poi le perizie.', to: '/servizi#incentivi', cta: 'Verifica gli incentivi 5.0' },
+  { num: '04', title: 'Comunità energetiche', text: 'CER, gruppi di autoconsumo e autoconsumo a distanza.', to: '/servizi#cer', cta: 'Valuta la tua CER' },
+  { num: '05', title: 'Diagnosi e perizie', text: 'D.Lgs. 102/2014 e perizie asseverate 4.0.', to: '/servizi#diagnosi', cta: 'Verifica gli obblighi' },
+  { num: '06', title: 'Finanza agevolata', text: "Bandi, crediti d'imposta e contributi: requisiti prima delle scadenze.", to: '/servizi#finanza-agevolata', cta: 'Trova i bandi adatti' },
+  { num: '07', title: 'Condomìni e immobili', text: "Gestione ordinaria e valore sostenibile dell'immobile.", to: '/servizi#condomini', cta: 'Valorizza il condominio' },
+  { num: '08', title: 'Assessment iniziale', text: '45 minuti per capire da dove partire. Gratis e senza impegno.', to: '/metodo', cta: 'Scopri il metodo' },
+  { num: '09', title: 'Mercato energetico', text: 'Produttori, reseller, portfolio, dispacciamento e trading.', to: '/servizi#mercato-energetico', cta: 'Esplora i servizi di filiera' },
 ];
 
 function HeroSheet() {
@@ -72,8 +73,8 @@ export default function Home() {
             </Reveal>
             <Reveal y={22} delay={0.18}>
               <div className="hero-actions">
-                <Link className="btn btn-lime" to="/contatti#prenota">Prenota un assessment gratuito</Link>
-                <Link className="btn btn-ghost-light" to="/risorse#demo-bolletta">Guarda la demo bollette</Link>
+                <Link className="btn btn-lime" to="/contatti#prenota">{CTA.assessment}</Link>
+                <Link className="btn btn-ghost-light" to="/risorse#demo-bolletta">Prova la demo bollette</Link>
               </div>
               <div className="risk">
                 <span>45 minuti, senza impegno</span>
@@ -164,7 +165,7 @@ export default function Home() {
               </StaggerItem>
             ))}
           </Stagger>
-          <Reveal><p style={{ marginTop: 42 }}><Link className="btn btn-lime" to="/contatti#prenota">Parti dall'assessment gratuito</Link></p></Reveal>
+          <Reveal><p style={{ marginTop: 42 }}><Link className="btn btn-lime" to="/contatti#prenota">{CTA.assessment}</Link></p></Reveal>
         </div>
       </section>
 
@@ -242,6 +243,7 @@ export default function Home() {
           <Reveal>
             <div className="legal-note"><strong>Nota trasparenza:</strong> questa è una versione dimostrativa rebranded del sito Eniminds, costruita per mostrare il miglioramento. Contatti, iscrizioni e prenotazioni sono simulati e non inviano dati.</div>
           </Reveal>
+          <FAQSchema questions={FAQS} />
         </div>
       </section>
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
-import { COMPANY, NAV } from '../content';
+import { COMPANY, CTA, NAV } from '../content';
 import { Logo } from './ui';
 import Seo, { SEO_BY_PATH } from './Seo';
 
@@ -57,7 +57,7 @@ export default function Layout() {
       </div>
       <header className="site-header">
         <div className="wrap">
-          <Link className="brand" to="/" aria-label="Numina, home">
+          <Link className="brand" to="/">
             <Logo />
             <span className="brand-word">numina<small>energia · esg · innovazione</small></span>
           </Link>
@@ -78,7 +78,7 @@ export default function Layout() {
                   </NavLink>
                 </li>
               ))}
-              <li><Link className="btn btn-primary btn-sm" to="/contatti#prenota">Prenota un assessment</Link></li>
+              <li><Link className="btn btn-primary btn-sm" to="/contatti#prenota">{CTA.assessmentShort}</Link></li>
             </ul>
           </nav>
         </div>
@@ -154,7 +154,7 @@ function Footer() {
                 placeholder="nome@azienda.it"
                 style={{ width: '100%', padding: '12px 13px', borderRadius: 0, border: '1px solid #3c5a4e', background: '#123a30', color: '#fff', font: '15px var(--font-body)', marginBottom: 10 }}
               />
-              <button className="btn btn-lime btn-sm" type="submit" style={{ width: '100%' }}>Iscrivimi</button>
+              <button className="btn btn-lime btn-sm" type="submit" style={{ width: '100%' }}>Iscrivimi alla newsletter</button>
               <p role="status" style={{ fontSize: 13, margin: '10px 0 0', color: '#d8f26a' }}>
                 {sent ? 'Grazie! Iscrizione registrata (demo, nessun invio reale).' : ''}
               </p>

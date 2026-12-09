@@ -40,7 +40,7 @@ export default function Servizi() {
       <ServiziHero />
       <section className="section paper">
         <div className="wrap">
-          <Reveal><p className="rule-label"><span className="n">Indice</span> Aree di lavoro</p></Reveal>
+          <Reveal><h2 className="rule-label"><span className="n">Indice</span> Aree di lavoro</h2></Reveal>
           <Stagger className="service-index">
             {SERVICE_SECTIONS.map((service, i) => (
               <a key={service.id} href={`#${service.id}`}>

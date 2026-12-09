@@ -35,8 +35,8 @@ const ORG = {
   ],
 };
 
-// Keeps title, meta description and JSON-LD in sync per route.
-export default function Seo({ title, description }) {
+// Keeps title, meta description and canonical in sync per route.
+export default function Seo({ title, description, faqQuestions }) {
   useEffect(() => {
     if (title) document.title = title;
     if (description) {
@@ -48,12 +48,51 @@ export default function Seo({ title, description }) {
       }
       meta.setAttribute('content', description);
     }
+    // Canonical self-referencing per ogni rotta
+    const base = window.location.origin;
+    const path = window.location.pathname;
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', base + path);
   }, [title, description]);
 
   return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG) }}
+      />
+      {faqQuestions && faqQuestions.length > 0 && (
+        <FAQSchema questions={faqQuestions} />
+      )}
+    </>
+  );
+}
+
+// JSON-LD FAQPage schema per le pagine con domande frequenti.
+export function FAQSchema({ questions }) {
+  if (!questions || questions.length === 0) return null;
+  return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(ORG) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: questions.map((q) => ({
+            '@type': 'Question',
+            name: q.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: q.a,
+            },
+          })),
+        }),
+      }}
     />
   );
 }

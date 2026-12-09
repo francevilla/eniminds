@@ -47,8 +47,8 @@ function EmptyState() {
         sezione Risorse o puoi chiederci direttamente un tema.
       </p>
       <div className="hero-actions" style={{ justifyContent: 'center' }}>
-        <Link className="btn btn-primary" to="/risorse">Vai alle guide operative</Link>
-        <Link className="btn btn-outline" to="/contatti?interesse=altro#prenota">Suggerisci un tema</Link>
+        <Link className="btn btn-primary" to="/risorse">Esplora le guide operative</Link>
+        <Link className="btn btn-outline" to="/contatti?interesse=altro#prenota">Proponi un tema</Link>
       </div>
       <p className="muted" style={{ marginTop: 26, fontSize: 14 }}>
         Vuoi essere avvisato quando pubblichiamo? Lascia la tua email nel form qui sotto o nella
@@ -57,7 +57,7 @@ function EmptyState() {
       <form className="inline-form" onSubmit={(e) => { e.preventDefault(); setSent(true); e.currentTarget.reset(); }}>
         <label className="skip-link" htmlFor="blog-email">Email</label>
         <input id="blog-email" name="email" type="email" required placeholder="nome@azienda.it" />
-        <button className="btn btn-primary" type="submit">Avvisami</button>
+        <button className="btn btn-primary" type="submit">Avvisami quando pubblichi</button>
         <p className="nl-status" role="status">{sent ? 'Grazie! Ti avvisiamo al primo articolo (demo, nessun invio reale).' : ''}</p>
       </form>
     </Reveal>
